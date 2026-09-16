@@ -4,6 +4,7 @@ using UnityEngine.Rendering;
 public class Environment : MonoBehaviour
 {
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private DamageHandler submarineDamageHandler;
     [SerializeField] private Volume underwaterVolume;
 
     [SerializeField] private Color surfaceFogColor = Color.white;
@@ -37,6 +38,43 @@ public class Environment : MonoBehaviour
             SetSurface();
             underwaterVolume.weight = 0f;
             playerCamera.backgroundColor = surfaceSkyColor;
+            RoomScript currentRoom = null;
+            float closestDistance = float.MaxValue;
+            RoomScript[] rooms = submarineDamageHandler.Rooms;
+            foreach (RoomScript room in rooms)
+            {
+                if (room.RoomCollider == null)
+                    continue;
+                Vector3 closestPoint = room.RoomCollider.ClosestPoint(playerCamera.transform.position);
+                float distance = Vector3.Distance(playerCamera.transform.position, closestPoint);
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    currentRoom = room;
+                }
+            }
+            if (currentRoom != null && closestDistance < 3f && currentRoom.HasWaterPlane)
+            {
+                GameObject waterPlane = currentRoom.WaterPlane;
+                if (waterPlane != null)
+                {
+                    if (waterPlane.transform.position.y + 0.5f > playerCamera.transform.position.y)
+                    {
+                        RenderSettings.fogColor = underwaterFogColor;
+                        RenderSettings.fogStartDistance = underwaterFogStart;
+                        RenderSettings.fogEndDistance = underwaterFogEnd;
+                        playerCamera.clearFlags = CameraClearFlags.SolidColor;
+                        playerCamera.backgroundColor = underwaterFogColor;
+                        underwaterVolume.weight = 1f;
+                    }
+                    else
+                    {
+                        SetSurface();
+                        underwaterVolume.weight = 0f;
+                        playerCamera.clearFlags = CameraClearFlags.Skybox;
+                    }
+                }
+            }
             return;
         }
         waterLevel = WaveScript.Instance.CalculateSpecificPosition(playerCamera.transform.position);

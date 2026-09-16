@@ -22,7 +22,9 @@ public class RoomScript : MonoBehaviour
     [SerializeField] private float floodLevel = 0f;
     public float FloodLevel { get { return floodLevel; } }
     [SerializeField] private bool hasWaterPlane = false;
+    public bool HasWaterPlane { get { return hasWaterPlane; } }
     [SerializeField] private float damageLevel = 0f;
+    public float DamageLevel { get { return damageLevel; } }
     private float floodingSpeed = 0f;
     [SerializeField] private Material blueMaterial;
     [SerializeField] private RoomConnection[] roomConnections = null;
@@ -31,6 +33,7 @@ public class RoomScript : MonoBehaviour
     private BoxCollider roomCollider = null;
     public BoxCollider RoomCollider { get { return roomCollider; } } 
     private GameObject waterPlane = null;
+    public GameObject WaterPlane { get { return waterPlane; } }
     private void Awake()
     {
         roomCollider = GetComponent<BoxCollider>();
@@ -60,7 +63,7 @@ public class RoomScript : MonoBehaviour
     {
         floodingSpeed = damageLevel * floodingValue;
         floodingSpeed += SpeedFromConnections();
-        floodingSpeed -= WaterPumps.Instance.PumpingSpeedInRoom();
+        floodingSpeed -= WaterPumpsRepairs.Instance.PumpingSpeedInRoom();
         floodLevel += floodingSpeed * Time.deltaTime;
         floodLevel = Mathf.Clamp(floodLevel, 0f, 1f);
         if (!hasWaterPlane)
@@ -169,6 +172,7 @@ public class RoomScript : MonoBehaviour
     public void SetDamageLevel(float damageChange)
     {
         damageLevel += damageChange;
+        damageLevel += WaterPumpsRepairs.Instance.RepairingSpeedInRoom();
         if (damageLevel < 0f)
         {
             damageLevel = 0f;
