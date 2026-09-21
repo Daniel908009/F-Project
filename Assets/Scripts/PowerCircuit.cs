@@ -6,7 +6,7 @@ public enum PowerCircuit
     EngineRoom,
     RocketRoom,
     DroneRoom,
-    StorageRoom,
-    CrewRoom,
-    EquipmentRoom,
+    Repairs,
+    Pumps,
+    Sonar,
 }

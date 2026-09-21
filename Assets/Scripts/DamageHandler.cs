@@ -5,7 +5,6 @@ public class DamageHandler : MonoBehaviour
     private RoomScript[] rooms = null;
     public RoomScript[] Rooms { get { return rooms; } }
     [SerializeField] private GameObject explosionPrefab;
-    [SerializeField] private float timeToHullDestruction = 15f;
     private void Awake()
     {
         rooms = GetComponentsInChildren<RoomScript>();
@@ -13,6 +12,7 @@ public class DamageHandler : MonoBehaviour
 
     public void Hit(Vector3 vector, float damageDistance, float damageAmountAtCenter)
     {
+        FloatingObject floatingObject = GetComponent<FloatingObject>();
         //Debug.Log("DamageHandler Hit called");
         //Debug.Log("Vector: " + vector);
         foreach (RoomScript room in rooms)
@@ -24,36 +24,27 @@ public class DamageHandler : MonoBehaviour
             if (distance < damageDistance)
             {
                 float damageAmount = Mathf.Lerp(damageAmountAtCenter, 0f, distance / damageDistance);
-                room.SetDamageLevel(damageAmount);
+                room.SetDamageLevel(damageAmount * 10f);
+                floatingObject.HullHealth -= damageAmount;
                 //Debug.Log("Room " + room.name + " damaged by " + damageAmount + " at distance " + distance);
             }
         }
     }
     private void Update()
     {
-        float currentFlooding = 0f;
-        foreach (RoomScript room in rooms)
-        {
-            currentFlooding += room.FloodLevel;
-        }
-        float floodingFraction = currentFlooding / rooms.Length;
-
-        float damagePerSecond = 100f / timeToHullDestruction * floodingFraction;
-
-        float damageThisUpdate = damagePerSecond * Time.deltaTime;
-
         FloatingObject floatingObject = GetComponent<FloatingObject>();
         if (floatingObject != null)
         {
-            floatingObject.HullHealth -= damageThisUpdate;
-            //Debug.Log("Hull health: " + floatingObject.HullHealth);
             if (floatingObject.CurrentDepth > floatingObject.MaxSafeDepth)
             {
                 float depthExcess = floatingObject.CurrentDepth - floatingObject.MaxSafeDepth;
-                float damageFromDepth = depthExcess * 0.01f * Time.deltaTime;
+                float damageFromDepth = depthExcess * Time.deltaTime;
+                damageFromDepth = Mathf.Clamp(damageFromDepth, 0f, 1f);
+                floatingObject.HullHealth -= damageFromDepth;
+                //Debug.Log("hull health: " + floatingObject.HullHealth);
                 foreach (RoomScript room in rooms)
                 {
-                    room.SetDamageLevel(damageFromDepth);
+                    room.SetDamageLevel(damageFromDepth * 0.01f);
                 }
             }
             if (floatingObject.HullHealth <= 0f)

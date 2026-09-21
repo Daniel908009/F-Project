@@ -2,6 +2,17 @@ using UnityEngine;
 
 public class EnemyShip : FloatingObject
 {
+    private void Start()
+    {
+        if (aliance == Aliance.friendly)
+        {
+            logoProjector.material = friendlyMaterial;
+        }
+        else if (aliance == Aliance.hostile)
+        {
+            logoProjector.material = hostileMaterial;
+        }
+    }
     private void FixedUpdate()
     {
 

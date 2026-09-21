@@ -63,7 +63,9 @@ public class RoomScript : MonoBehaviour
     {
         floodingSpeed = damageLevel * floodingValue;
         floodingSpeed += SpeedFromConnections();
-        floodingSpeed -= WaterPumpsRepairs.Instance.PumpingSpeedInRoom();
+        floodingSpeed -= WaterPumpsRepairs.Instance.PumpingSpeedInRoom(this);
+        damageLevel -= WaterPumpsRepairs.Instance.RepairingSpeedInRoom(this) * Time.deltaTime;
+        damageLevel = Mathf.Clamp(damageLevel, 0f, 1f);
         floodLevel += floodingSpeed * Time.deltaTime;
         floodLevel = Mathf.Clamp(floodLevel, 0f, 1f);
         if (!hasWaterPlane)
@@ -172,7 +174,6 @@ public class RoomScript : MonoBehaviour
     public void SetDamageLevel(float damageChange)
     {
         damageLevel += damageChange;
-        damageLevel += WaterPumpsRepairs.Instance.RepairingSpeedInRoom();
         if (damageLevel < 0f)
         {
             damageLevel = 0f;

@@ -1,4 +1,11 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+public enum Aliance
+{
+    friendly,
+    hostile,
+}
 
 public class FloatingObject : MonoBehaviour
 {
@@ -51,7 +58,12 @@ public class FloatingObject : MonoBehaviour
     public Transform WakePosition => WakePositionValue;
     [SerializeField] protected float numberOfRoomsToSinking = 3f;
 
-    protected float hullHealth = 100f;
+    [SerializeField] protected float hullHealth = 100f;
+    [SerializeField] protected Aliance aliance;
+    [SerializeField] protected DecalProjector logoProjector;
+    [SerializeField] protected Material friendlyMaterial;
+    [SerializeField] protected Material hostileMaterial;
+
     public float HullHealth
     {
         get { return hullHealth; }

@@ -3,14 +3,12 @@ using System.Collections.Generic;
 
 public class WaterPumpsRepairs : MonoBehaviour
 {
-    private bool isRepairing = false;
-    public bool IsRepairing { set { isRepairing = value; } get { return isRepairing; } }
     [SerializeField] private float repairSpeed = 0.3f;
-    private bool isPumping = false;
-    public bool IsPumping { set { isPumping = value; } get { return isPumping; } }
     [SerializeField] private float pumpingSpeed = 0.3f;
     private List<RoomScript> selectedRooms = new List<RoomScript>();
     public static WaterPumpsRepairs Instance { get; private set; }
+    private bool isRepairingHull = false;
+    [SerializeField] private GameObject Submarine;
 
     private void Awake()
     {
@@ -31,17 +29,35 @@ public class WaterPumpsRepairs : MonoBehaviour
         {
             selectedRooms.Remove(room);
         }
+        //Debug.Log("Selected rooms count: " + selectedRooms.Count);
     }
-    public RoomScript[] GetSelectedRooms()
+    public void RepairingHull()
     {
-        return selectedRooms.ToArray();
+        isRepairingHull = !isRepairingHull;
     }
-    public float PumpingSpeedInRoom()
+    private void Update()
     {
-        int floodedSelectedRoomsCount = 0;
-        foreach (RoomScript room in selectedRooms)
+        if (isRepairingHull && PowerManager.Instance.IsPowered(PowerCircuit.Repairs))
         {
-            if (room.FloodLevel > 0f)
+            FloatingObject floatingObject = Submarine.GetComponent<FloatingObject>();
+            //Debug.Log("Repairing hull, current health: " + floatingObject.HullHealth);
+            if (floatingObject != null)
+            {
+                floatingObject.HullHealth += repairSpeed * Time.deltaTime;
+                floatingObject.HullHealth = Mathf.Clamp(floatingObject.HullHealth, 0f, 100f);
+            }
+        }
+    }
+    public float PumpingSpeedInRoom(RoomScript room)
+    {
+        if (!selectedRooms.Contains(room) || !PowerManager.Instance.IsPowered(PowerCircuit.Pumps) || isRepairingHull)
+        {
+            return 0f;
+        }
+        int floodedSelectedRoomsCount = 0;
+        foreach (RoomScript rm in selectedRooms)
+        {
+            if (rm.FloodLevel > 0f)
             {
                 floodedSelectedRoomsCount++;
             }
@@ -52,12 +68,16 @@ public class WaterPumpsRepairs : MonoBehaviour
         }
         return pumpingSpeed / floodedSelectedRoomsCount;
     }
-    public float RepairingSpeedInRoom()
+    public float RepairingSpeedInRoom(RoomScript room)
     {
-        int damagedSelectedRoomsCount = 0;
-        foreach (RoomScript room in selectedRooms)
+        if (!selectedRooms.Contains(room) || !PowerManager.Instance.IsPowered(PowerCircuit.Repairs) || isRepairingHull)
         {
-            if (room.DamageLevel > 0f)
+            return 0f;
+        }
+        int damagedSelectedRoomsCount = 0;
+        foreach (RoomScript rm in selectedRooms)
+        {
+            if (rm.DamageLevel > 0f)
             {
                 damagedSelectedRoomsCount++;
             }

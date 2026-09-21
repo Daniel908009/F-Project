@@ -97,7 +97,8 @@ public class ChunkManager : MonoBehaviour
                     float y_ = chunk.y + chunkOffsetZ;
                     x_ = ((x_ - 1) % numberOfChunksX + numberOfChunksX) % numberOfChunksX + 1;
                     y_ = ((y_ - 1) % numberOfChunksZ + numberOfChunksZ) % numberOfChunksZ + 1;
-                    string path = Application.dataPath + "/Map/venusMapMod_" + x_ + "_" + y_ + ".raw";
+                    string path = Path.Combine(Application.streamingAssetsPath, "Map/venusMapMod_" + x_ + "_" + y_ + ".raw");
+                    //string path = Application.dataPath + "/Map/venusMapMod_" + x_ + "_" + y_ + ".raw";
                     //Debug.Log("Loading heightmap from: " + path);
                     float[,] heights = LoadRawHeightmap(path);
                     //Debug.Log("heights" + heights[0, 0] + " " + heights[heights.GetLength(0) - 1, heights.GetLength(1) - 1]);

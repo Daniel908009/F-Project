@@ -27,7 +27,8 @@ public class MapScript : MonoBehaviour
         }
 
         Instance = this;
-        float[,] heights = LoadMapData("Assets/Map/map.raw");
+        string path = Path.Combine(Application.streamingAssetsPath, "Map/map.raw");
+        float[,] heights = LoadMapData(path);
 
         Mesh terrainMesh = CreateTerrainMesh(
             heights,

@@ -53,7 +53,7 @@ public class Environment : MonoBehaviour
                     currentRoom = room;
                 }
             }
-            if (currentRoom != null && closestDistance < 3f && currentRoom.HasWaterPlane)
+            if (currentRoom != null && closestDistance < 3f && currentRoom.HasWaterPlane && currentRoom.FloodLevel > 0f)
             {
                 GameObject waterPlane = currentRoom.WaterPlane;
                 if (waterPlane != null)
