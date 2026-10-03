@@ -39,13 +39,13 @@ Material:
     m_Ints: []
     m_Floats:
     - _InteractionLength: 0.2
-    - _InteractionRotation: -6.2778716
-    - _InteractionStrength: 0.99925
+    - _InteractionRotation: -0.0001700181
+    - _InteractionStrength: 1
     - _InteractionWakeAngle: 0.5
     - _InteractionWakeLength: 0.4
     - _InteractionWakeLengthNormal: 270
     - _InteractionWakeMagnitude: 1
-    - _InteractionWakeRotation: -3.1362789
+    - _InteractionWakeRotation: 3.1414227
     - _InteractionWakeWidth: 0.2
     - _InteractionWidth: 0.04
     - _QueueControl: 0
@@ -53,9 +53,9 @@ Material:
     - _WakeEdgeSharpness: 5
     - _WakeStrength: 0
     m_Colors:
-    - _InteractionPosition: {r: 0.36233166, g: 0.38779375, b: 0, a: 0}
-    - _InteractionWakePosNormal: {r: -291.05072, g: 3.6622558, b: 1011.4873, a: 0}
-    - _InteractionWakePosition: {r: 0.36143294, g: 0.55693424, b: 0, a: 0}
+    - _InteractionPosition: {r: 0.28666508, g: 0.8125155, b: 0, a: 0}
+    - _InteractionWakePosNormal: {r: -447.94296, g: 6.2036295, b: 1011.4918, a: 0}
+    - _InteractionWakePosition: {r: 0.28669384, g: 0.98165834, b: 0, a: 0}
     - _UVOffset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

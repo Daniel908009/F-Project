@@ -72,7 +72,7 @@ public class TorpedoLauncher : MonoBehaviour
     public void FireTorpedoFromSelectedTube(float time, float angle, System.Action<float> updateSelectedTubeImagesCallback)
     {
         TorpedoTube selectedTube = torpedoTubes[(int)selectedTubeIndex];
-        if (selectedTube.IsFlooded && selectedTube.TorpedoPrefab != null && PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem))
+        if (selectedTube.IsFlooded && selectedTube.TorpedoPrefab != null && PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem) && !PortHandler.Instance.IsDocked())
         {
             GameObject torpedoInstance = Instantiate(selectedTube.TorpedoPrefab, selectedTube.transform.position, selectedTube.transform.rotation);
             torpedoInstance.GetComponent<TorpedoScript>().Init(time, angle);

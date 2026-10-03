@@ -10,6 +10,6 @@ public class ElectricityScreen : MonoBehaviour
     {
         
         CurrentPowerText.text = $"C-P: {PowerManager.Instance.GetCurrentPower():F1}";
-        TotalPowerText.text = $"T-P: {PowerManager.Instance.GetTotalPower():F1}";
+        TotalPowerText.text = $"M-P: {PowerManager.Instance.GetTotalPower():F1}";
     }
 }

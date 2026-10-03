@@ -11,7 +11,6 @@ public class Environment : MonoBehaviour
     [SerializeField] private float surfaceFogStart = 100f;
     [SerializeField] private float surfaceFogEnd = 300f;
 
-    [SerializeField] private Color surfaceSkyColor = new Color(0.5f, 0.7f, 1f);
     [SerializeField] private Color underwaterFogColor = new Color(0.1f, 0.3f, 0.5f);
     [SerializeField] private float underwaterFogStart = 0f;
     [SerializeField] private float underwaterFogEnd = 30f;
@@ -37,7 +36,6 @@ public class Environment : MonoBehaviour
         {
             SetSurface();
             underwaterVolume.weight = 0f;
-            playerCamera.backgroundColor = surfaceSkyColor;
             RoomScript currentRoom = null;
             float closestDistance = float.MaxValue;
             RoomScript[] rooms = submarineDamageHandler.Rooms;

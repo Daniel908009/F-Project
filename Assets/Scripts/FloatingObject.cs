@@ -103,19 +103,30 @@ public class FloatingObject : MonoBehaviour
 
     protected virtual void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.GetComponent<Terrain>() != null)
+        if (collision.gameObject.GetComponent<Terrain>() != null || collision.gameObject.GetComponentInParent<StaticObject>() != null)
         {
-            //Debug.Log("Hit terrain!");
-            desiredSpeed = 0f;
-            desiredTurning = 0f;
-            currentSpeed = 0f;
-            currentTurning = 0f;
-            desiredDepth = currentDepth-5;
-            if (desiredDepth < 0f)
-            {
-                desiredDepth = 0f;
-            }
+            CollisionStop();
             this.GetComponent<DamageHandler>()?.Hit(collision.contacts[0].point, 20f, 1f);
+        }else if (collision.gameObject.GetComponentInParent<FloatingObject>() != null)
+        {
+            FloatingObject otherFloatingObject = collision.gameObject.GetComponentInParent<FloatingObject>();
+            CollisionStop();
+            otherFloatingObject.CollisionStop();
+            this.GetComponent<DamageHandler>()?.Hit(collision.contacts[0].point, 20f, 1f);
+            otherFloatingObject.GetComponent<DamageHandler>()?.Hit(collision.contacts[0].point, 20f, 1f);
+        }
+    }
+
+    public void CollisionStop()
+    {
+        desiredSpeed = 0f;
+        desiredTurning = 0f;
+        currentSpeed = 0f;
+        currentTurning = 0f;
+        desiredDepth = currentDepth-5;
+        if (desiredDepth < 0f)
+        {
+            desiredDepth = 0f;
         }
     }
 

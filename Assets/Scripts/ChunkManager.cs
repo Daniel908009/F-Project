@@ -93,11 +93,9 @@ public class ChunkManager : MonoBehaviour
                     GameObject chunkObject = Instantiate(chunkPrefab, chunkPosition, Quaternion.identity);
                     chunkObject.name = "Chunk_" + chunk.x + "_" + chunk.y;
                     Terrain terrain = chunkObject.GetComponent<Terrain>();
-                    float x_ = chunk.x + chunkOffsetX;
-                    float y_ = chunk.y + chunkOffsetZ;
-                    x_ = ((x_ - 1) % numberOfChunksX + numberOfChunksX) % numberOfChunksX + 1;
-                    y_ = ((y_ - 1) % numberOfChunksZ + numberOfChunksZ) % numberOfChunksZ + 1;
-                    string path = Path.Combine(Application.streamingAssetsPath, "Map/venusMapMod_" + x_ + "_" + y_ + ".raw");
+                    realX = ((realX - 1) % numberOfChunksX + numberOfChunksX) % numberOfChunksX + 1;
+                    realZ = ((realZ - 1) % numberOfChunksZ + numberOfChunksZ) % numberOfChunksZ + 1;
+                    string path = Path.Combine(Application.streamingAssetsPath, "Map/venusMapMod_" + realX + "_" + realZ + ".raw");
                     //string path = Application.dataPath + "/Map/venusMapMod_" + x_ + "_" + y_ + ".raw";
                     //Debug.Log("Loading heightmap from: " + path);
                     float[,] heights = LoadRawHeightmap(path);
@@ -185,6 +183,10 @@ public class ChunkManager : MonoBehaviour
                     TerrainCollider collider = chunkObject.GetComponent<TerrainCollider>();
                     collider.terrainData = data;
                     collider.material = physicMaterial;
+                    Chunk chunkScript = chunkObject.AddComponent<Chunk>();
+                    chunkScript.SetChunkCoordinates(realX, realZ);
+                    StaticObjectLoader.Instance.LoadStaticObjectsFromChunk(realX, realZ, chunkObject);
+                    //Debug.Log("Chunk " + realX + ", " + realZ + " loaded");
                     loadedChunks[chunk] = chunkObject;
                 }
             }

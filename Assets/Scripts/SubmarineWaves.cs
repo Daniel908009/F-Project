@@ -30,7 +30,7 @@ public class SubmarineWaves : FloatingObject
     {
         var (averageWaveHeight, posA, posB, posC, posD) = GetAverageHeight(samplePointA.position, samplePointB.position, samplePointC.position, samplePointD.position);
 
-        if (PowerManager.Instance.IsPowered(PowerCircuit.EngineRoom))
+        if (PowerManager.Instance.IsPowered(PowerCircuit.EngineRoom) && !PortHandler.Instance.IsDocked())
         {
             currentDepth = Mathf.MoveTowards(currentDepth, desiredDepth, Time.fixedDeltaTime * depthChangeSpeed);
             currentSpeed = Mathf.MoveTowards(currentSpeed, desiredSpeed, Time.fixedDeltaTime * speedChangeSpeed);
