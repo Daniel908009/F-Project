@@ -70,7 +70,6 @@ public class OceanTexture : MonoBehaviour
     {
         if (submarine != null)
         {
-            Vector3 submarinePosition = submarine.Hull.position;
             Vector3 wakePos = submarine.WakePosition.position;
 
             //ClearInteractionTexture();
@@ -104,7 +103,15 @@ public class OceanTexture : MonoBehaviour
         waterMaterial.SetTexture("_InteractionTexture", useFirstTexture ? interactionTexture : interactionTexture2);
         //waterMaterial.SetTexture("_InteractionTexture", activeInteractionTexture);
         ClearInteractionTexture(useFirstTexture ? interactionTexture2 : interactionTexture);
-        useFirstTexture = true;
+        useFirstTexture = !useFirstTexture;
+        // writing pixel 100 100 debug
+        /*RenderTexture.active = useFirstTexture ? interactionTexture2 : interactionTexture;
+        Texture2D debugTexture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+        debugTexture.ReadPixels(new Rect(100, 100, 1, 1), 0, 0);
+        debugTexture.Apply();
+        Color pixelColor = debugTexture.GetPixel(0, 0);
+        Debug.Log("Pixel Color at (100, 100): " + pixelColor);
+        RenderTexture.active = null;*/
     }
     private void AccumulateTextures()
     {

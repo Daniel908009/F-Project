@@ -50,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
         {
             Move();
         }
+        //Debug.Log("floating origin offset: " + FloatingOrigin.Instance.GetOffsetPosition());
     }
 
     public void OnMove(InputValue value)

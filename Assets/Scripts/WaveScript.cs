@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 [System.Serializable]
 public struct GerstnerWave
@@ -12,6 +13,13 @@ public class WaveScript : MonoBehaviour
     [SerializeField] private GerstnerWave[] waves;
     [SerializeField] private Material waterMaterial;
     [SerializeField] private float maxWakeHeight = 10f;
+    [SerializeField] private bool updateWaves = true;
+    [SerializeField] private float windRotationSpeed = 0.05f;
+    [SerializeField] private float speedChangeSpeed = 0.05f;
+    [SerializeField] private float minimumSpeed = 0.25f;
+    [SerializeField] private float wavelengthChangeSpeed = 0.005f;
+    [SerializeField] private float waveAmplitudeChangeSpeed = 0.005f;
+    [SerializeField] private float waveMinimumAmplitude = 0.5f;
     public float MaxWakeHeight => maxWakeHeight;
     public static WaveScript Instance { get; private set; }
 
@@ -30,11 +38,68 @@ public class WaveScript : MonoBehaviour
         }
 
         Instance = this;
+        if (waves.Length < 3)
+        {
+            GerstnerWave[] newWaves = new GerstnerWave[3];
+            for (int i = 0; i < 3; i++)
+            {
+                if (i < waves.Length)
+                {
+                    newWaves[i] = waves[i];
+                }
+                else
+                {
+                    newWaves[i] = new GerstnerWave
+                    {
+                        direction = new Vector2(1f, 0f),
+                        amplitude = 0.5f,
+                        wavelength = 10f,
+                        speed = 1f
+                    };
+                }
+            }
+            waves = newWaves;
+        }
+    }
+
+    private void UpdateWaves()
+    {
+        Vector2 direction;
+        float windSpeed;
+        var value = Wind.Instance.GetWindAtPosition(transform.position);
+        direction = value.position;
+        //print("Wind Direction: " + direction + " | Wind Speed: " + value.speed);
+        windSpeed = value.speed;
+        //Debug.Log("Wind Direction: " + direction + " | Wind Speed: " + windSpeed);
+        //windSpeed = 0.1f;
+        float amplitude = Mathf.Lerp(0f, 20f, windSpeed);
+        float wavelength = Mathf.Lerp(0.1f, 200f, windSpeed);
+        float speed = Mathf.Lerp(1f, 2f, windSpeed);
+
+        waves[0].direction = Vector2.Lerp(waves[0].direction, direction, windRotationSpeed * Time.deltaTime);
+        waves[0].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[0].amplitude, amplitude, waveAmplitudeChangeSpeed * Time.deltaTime));
+        waves[0].wavelength = Mathf.Lerp(waves[0].wavelength, wavelength, wavelengthChangeSpeed * Time.deltaTime);
+        waves[0].speed = Mathf.Max(minimumSpeed, Mathf.Lerp(waves[0].speed, speed, speedChangeSpeed * Time.deltaTime));
+        
+        waves[1].direction = Vector2.Lerp(waves[1].direction, new Vector2(-direction.y, direction.x), windRotationSpeed * Time.deltaTime);
+        waves[1].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[1].amplitude, amplitude/3, waveAmplitudeChangeSpeed * Time.deltaTime));
+        waves[1].wavelength = Mathf.Lerp(waves[1].wavelength, wavelength * 0.75f, wavelengthChangeSpeed * Time.deltaTime);
+        waves[1].speed = Mathf.Max(minimumSpeed/2, Mathf.Lerp(waves[1].speed, speed/2, speedChangeSpeed * Time.deltaTime));
+
+        waves[2].direction = Vector2.Lerp(waves[2].direction, new Vector2(-direction.y, -direction.x), windRotationSpeed * Time.deltaTime);
+        waves[2].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[2].amplitude, amplitude/3, waveAmplitudeChangeSpeed * Time.deltaTime));
+        waves[2].wavelength = Mathf.Lerp(waves[2].wavelength, wavelength * 0.75f, wavelengthChangeSpeed * Time.deltaTime);
+        waves[2].speed = Mathf.Max(minimumSpeed/2, Mathf.Lerp(waves[2].speed, speed/2, speedChangeSpeed * Time.deltaTime));
+    
     }
 
     private void Update()
     {
         waveTime += Time.deltaTime;
+
+        if (updateWaves){
+            UpdateWaves();
+        }
 
         if (waterMaterial != null)
         {
@@ -45,11 +110,10 @@ public class WaveScript : MonoBehaviour
             //Debug.Break();
             int waveCount = waves == null ? 0 : waves.Length;
             waterMaterial.SetFloat("_NumberOfWaves", waveCount);
-            Vector3 floatingOriginOffset = FloatingOrigin.Instance.GetOffsetPosition();
             //Debug.Log("Floating Origin: OffsetX: " + floatingOriginOffset.x + " OffsetZ: " + floatingOriginOffset.z);
             //Debug.Break();
             //floatingOriginOffset = new Vector3(52762, 0f, 35145);
-            floatingOriginOffset = new Vector3(FOrigin.x, 0f, FOrigin.z);
+            Vector3 floatingOriginOffset = new Vector3(FOrigin.x, 0f, FOrigin.z);
             FOrigin = floatingOriginOffset;
             //floatingOriginOffset += transform.position;
             //floatingOriginOffset = Vector3.zero;

@@ -14,6 +14,10 @@ public class Environment : MonoBehaviour
     [SerializeField] private Color underwaterFogColor = new Color(0.1f, 0.3f, 0.5f);
     [SerializeField] private float underwaterFogStart = 0f;
     [SerializeField] private float underwaterFogEnd = 30f;
+    [SerializeField] private float skyboxDayIntensity = 1f;
+    [SerializeField] private float skyboxNightIntensity = 0f;
+    [SerializeField] private float skyboxDayReflectionIntensity = 1f;
+    [SerializeField] private float skyboxNightReflectionIntensity = 0f;
 
     private Vector3 waterLevel = Vector3.zero;
 
@@ -35,6 +39,8 @@ public class Environment : MonoBehaviour
         if (playerInsideSub)
         {
             SetSurface();
+            RenderSettings.ambientIntensity = skyboxDayIntensity;
+            RenderSettings.reflectionIntensity = skyboxDayReflectionIntensity;
             underwaterVolume.weight = 0f;
             RoomScript currentRoom = null;
             float closestDistance = float.MaxValue;
@@ -76,6 +82,8 @@ public class Environment : MonoBehaviour
             return;
         }
         waterLevel = WaveScript.Instance.CalculateSpecificPosition(playerCamera.transform.position);
+        RenderSettings.ambientIntensity = Mathf.Lerp(skyboxDayIntensity, skyboxNightIntensity, DayNightCycle.Instance.NightValue);
+        RenderSettings.reflectionIntensity = Mathf.Lerp(skyboxDayReflectionIntensity, skyboxNightReflectionIntensity, DayNightCycle.Instance.NightValue);
         float depth = waterLevel.y - playerCamera.transform.position.y;
         //Vector3 cwaveres = WaveScript.Instance.CalculateWave(playerCamera.transform.position);
         //Vector3 cheight = WaveScript.Instance.CalculateSpecificPosition(playerCamera.transform.position);

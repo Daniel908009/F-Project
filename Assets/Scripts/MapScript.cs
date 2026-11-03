@@ -1,21 +1,32 @@
 using UnityEngine;
 using System.IO;
-using System;
+
+[System.Serializable]
+public struct MaterialPlane
+{
+    public string materialName;
+    public Material material;
+}
 
 public class MapScript : MonoBehaviour
 {
     [SerializeField] private MeshFilter meshFilter;
-    [SerializeField] private GameObject oceanObject;
+    [SerializeField] private GameObject planeObject;
     [SerializeField] private GameObject submarineMapObject;
     [SerializeField] private GameObject submarineObject;
     [SerializeField] private GameObject TerrainObject;
     [SerializeField] private Transform MapBound1;
     [SerializeField] private Transform MapBound2;
 
-    private bool isOceanVisible = true;
+    [SerializeField] private MaterialPlane[] materialPlanes;
+    [SerializeField] private TMPro.TMP_Text showPlaneText;
+    [SerializeField] private TMPro.TMP_Text showTerrainText;
+    [SerializeField] private PowerCircuit powerCircuit;
+
+    private bool isPlaneVisible = true;
+    private bool isTerrainVisible = true;
     public static MapScript Instance { get; private set; }
     private const int sourceWidth = 2049;
-    private const int sourceHeight = 1025;
     [SerializeField] private int targetWidth = 257;
     [SerializeField] private int targetHeight = 129;
     private void Awake()
@@ -41,6 +52,24 @@ public class MapScript : MonoBehaviour
     private void Update()
     {
         MoveSubmarineMapObject();
+        if (!PowerManager.Instance.IsPowered(powerCircuit))
+        {
+            planeObject.SetActive(false);
+            TerrainObject.SetActive(false);
+            submarineMapObject.SetActive(false);
+        }
+        else
+        {
+            if (isPlaneVisible)
+            {
+                planeObject.SetActive(true);
+            }
+            if (isTerrainVisible)
+            {
+                TerrainObject.SetActive(true);
+            }
+            submarineMapObject.SetActive(true);
+        }
     }
     private void MoveSubmarineMapObject()
     {
@@ -250,17 +279,47 @@ public class MapScript : MonoBehaviour
 
         return mesh;
     }
-    public void ChangeOcean()
+    public void ChangeMaterialPlane(string materialName)
     {
-        if (isOceanVisible)
+        foreach (var materialPlane in materialPlanes)
         {
-            oceanObject.SetActive(false);
-            isOceanVisible = false;
+            if (materialPlane.materialName == materialName)
+            {
+                planeObject.GetComponent<MeshRenderer>().material = materialPlane.material;
+                return;
+            }
+        }
+    }
+    public void ChangePlane()
+    {
+        if (isPlaneVisible)
+        {
+            planeObject.SetActive(false);
+            isPlaneVisible = false;
+            showPlaneText.text = "Show Plane";
         }
         else
         {
-            oceanObject.SetActive(true);
-            isOceanVisible = true;
+            planeObject.SetActive(true);
+            isPlaneVisible = true;
+            showPlaneText.text = "Hide Plane";
+        }
+    }
+    public void ChangeTerrain()
+    {
+        Debug.Log("ChangeTerrain called, isTerrainVisible: " + isTerrainVisible);
+        if (isTerrainVisible)
+        {
+            TerrainObject.SetActive(false);
+            isTerrainVisible = false;
+            showTerrainText.text = "Show Terrain";
+        }
+        else
+        {
+            Debug.Log("Enabling TerrainObject");
+            TerrainObject.SetActive(true);
+            isTerrainVisible = true;
+            showTerrainText.text = "Hide Terrain";
         }
     }
 }

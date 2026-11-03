@@ -102,9 +102,9 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Amplitude1: 1
-    - _Amplitude2: 5
-    - _Amplitude3: 0
+    - _Amplitude1: 5
+    - _Amplitude2: 1
+    - _Amplitude3: 1
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
@@ -120,9 +120,9 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _MaxWakeHeight: 10
+    - _MaxWakeHeight: 20
     - _Metallic: 0
-    - _NumberOfWaves: 2
+    - _NumberOfWaves: 3
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
@@ -138,23 +138,23 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _WakeStrenght: 0
-    - _WaveTime: 76.93326
-    - _Wavelength1: 40.5
+    - _WaveTime: 275.50073
+    - _Wavelength1: 60
     - _Wavelength2: 60
-    - _Wavelength3: 1
+    - _Wavelength3: 60
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Direction1: {r: 0.70710677, g: 0.70710677, b: 0, a: 0}
-    - _Direction2: {r: 0, g: 1, b: 0, a: 0}
-    - _Direction3: {r: 1, g: 0, b: 0, a: 0}
+    - _Direction1: {r: 0, g: 1, b: 0, a: 0}
+    - _Direction2: {r: 0.70710677, g: 0.70710677, b: 0, a: 0}
+    - _Direction3: {r: 0.70710677, g: 0.70710677, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _Offset: {r: 52762, g: 0, b: 35145, a: 0}
     - _OffsetF: {r: 0, g: 0, b: 0, a: 0}
-    - _PositionIntOffset: {r: 0.000009145588, g: 0, b: 0.009250641, a: 0}
+    - _PositionIntOffset: {r: -0.015475226, g: 0, b: 412.65826, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _UVOffset: {r: 0.50000006, g: 0.5000244, b: 0, a: 0}
   m_BuildTextureStacks: []

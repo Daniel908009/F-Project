@@ -5,7 +5,18 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private Light sun;
     [SerializeField] private float dayLengthMinutes = 10f;
     [SerializeField] private Material skyboxMaterial;
+    [SerializeField] private float sofftness = 0.998f;
+    [SerializeField] private float size = 0.995f;
+    [SerializeField] private float daySunIntensity = 2f;
+    [SerializeField] private float nightSunIntensity = 0f;
 
+    public float NightValue
+    {
+        get
+        {
+            return GetNightValue(sun.transform.eulerAngles.x);
+        }
+    }
     public static DayNightCycle Instance { get; private set; }
     private void Awake()
     {
@@ -28,8 +39,15 @@ public class DayNightCycle : MonoBehaviour
             Space.Self
         );
         float nightValue = GetNightValue(sun.transform.eulerAngles.x);
-        Debug.Log($"Sun angle: {sun.transform.eulerAngles.x}, Night value: {nightValue}");
+        //Debug.Log($"Sun angle: {sun.transform.eulerAngles.x}, Night value: {nightValue}");
         skyboxMaterial.SetFloat("_Blend", nightValue);
+        Vector3 sunDirection = sun.transform.forward;
+        //Debug.Log($"Sun direction: {sunDirection}");
+        skyboxMaterial.SetVector("_SunDirection", sunDirection);
+        skyboxMaterial.SetFloat("_Softness", sofftness);
+        skyboxMaterial.SetFloat("_Size", size);
+        skyboxMaterial.SetColor("_SunColour", sun.color);
+        sun.intensity = Mathf.Lerp(daySunIntensity, nightSunIntensity, nightValue);
     }
     private float GetNightValue(float angle)
     {
