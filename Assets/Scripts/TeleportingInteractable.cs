@@ -13,7 +13,8 @@ public class TeleportingInteractable : Interactable
     [SerializeField] private bool isToOutside = false;
 
     private bool Underwater = false;
-    private Transform targetPoint;    public override void Interact()
+    private Transform targetPoint;    
+    public override void Interact()
     {
         //Debug.Log("Player interacted with ladder");
         if (hatchInteractable != null && !hatchInteractable.IsHatchOpen())

@@ -9,6 +9,7 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField] private float size = 0.995f;
     [SerializeField] private float daySunIntensity = 2f;
     [SerializeField] private float nightSunIntensity = 0f;
+    [SerializeField] private float sunStartAngle = 0f;
 
     public float NightValue
     {
@@ -27,7 +28,10 @@ public class DayNightCycle : MonoBehaviour
         }
         Instance = this;
     }
-
+    private void Start()
+    {
+        sun.transform.eulerAngles = new Vector3(sunStartAngle, 90f, 0f);
+    }
     private void Update()
     {
         float degreesPerSecond = 360f / (dayLengthMinutes * 60f);

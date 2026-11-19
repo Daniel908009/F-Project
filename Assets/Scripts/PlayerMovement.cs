@@ -17,8 +17,6 @@ public class PlayerMovement : MonoBehaviour
     public bool CanMove { get; set; } = true;
     public float MinVerticalAngle { get; set; } = -90f;
     public float MaxVerticalAngle { get; set; } = 90f;
-
-    private float periscopeVerticalInput;
     private CharacterController characterController;
     private Vector3 velocity;
     //private Vector3 subM;

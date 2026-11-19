@@ -7,10 +7,12 @@ public class TorpedoScript : FloatingObject
     private float distanceTraveled = 0f;
     private float desiredAngle = 0f;
     private GameObject target = null;
+    private float MaximumDistance = 2000f;
     public void Init(float time, float angle)
     {
         timeUntil = time;
         desiredAngle = angle;
+        TorpedoManager.Instance.AddTorpedo(gameObject);
     }
     private GameObject FindTarget()
     {
@@ -20,15 +22,16 @@ public class TorpedoScript : FloatingObject
         Transform[] targetPointsTemp;
         foreach (FloatingObject ship in floatingObjects)
         {
-            targetPointsTemp = ship.GetTargetPoints();
-            foreach (Transform point in targetPointsTemp)
-            {
-                if (point != null)
+            if (Vector3.Distance(transform.position, ship.transform.position) > 1000f){
+                targetPointsTemp = ship.GetTargetPoints();
+                foreach (Transform point in targetPointsTemp)
                 {
-                    targetPoints.Add(point.gameObject);
-                }
+                    if (point != null)
+                    {
+                        targetPoints.Add(point.gameObject);
+                    }
+                }   
             }
-            
         } 
         Transform bestTarget = null;
         float smallestAngle = float.MaxValue;
@@ -48,9 +51,11 @@ public class TorpedoScript : FloatingObject
     }
     private void FixedUpdate()
     {
-        if (distanceTraveled > 5000f)
+        if (distanceTraveled > MaximumDistance)
         {
-            Instantiate(explosionPrefab, transform.position, transform.rotation);
+            GameObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
+            explosion.SetActive(true);
+            TorpedoManager.Instance.RemoveTorpedo(gameObject);
             Destroy(gameObject);
             return;
         }
@@ -121,6 +126,7 @@ public class TorpedoScript : FloatingObject
                     * Time.fixedDeltaTime;
         rBody.MovePosition(newPosition); 
         distanceTraveled += currentSpeed * Time.fixedDeltaTime;
+        //Debug.Log("distance traveled: " + distanceTraveled);
     }
     protected override void OnCollisionEnter(Collision collision)
     {
@@ -134,6 +140,7 @@ public class TorpedoScript : FloatingObject
 
         GameObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
         explosion.SetActive(true);
+        TorpedoManager.Instance.RemoveTorpedo(gameObject);
         Destroy(gameObject);
     }
 }

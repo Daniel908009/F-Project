@@ -158,4 +158,16 @@ public class SubDroneControl : MonoBehaviour
     {
         return (int)numberOfDrones;
     }
+    public List<GameObject> GetDrones()
+    {
+        List<GameObject> droneObjects = new List<GameObject>();
+        foreach (FriendlyDrone drone in drones)
+        {
+            if (drone != null)
+            {
+                droneObjects.Add(drone.gameObject);
+            }
+        }
+        return droneObjects;
+    }
 }

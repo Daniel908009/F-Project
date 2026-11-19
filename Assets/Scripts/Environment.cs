@@ -34,6 +34,13 @@ public class Environment : MonoBehaviour
 
         Instance = this;
     }
+    private void Start()
+    {
+        if (playerInsideSub)
+        {
+            OceanVisibilityTrigger.Instance.OceanVisible(false);
+        }
+    }
     void Update()
     {
         if (playerInsideSub)

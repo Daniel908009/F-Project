@@ -30,6 +30,7 @@ public class Wind : MonoBehaviour
     [SerializeField] private float warpStrength = 0.1f;
     [SerializeField] private float warpScale = 1f;
     [SerializeField] private float warpSpeed = 0.02f;
+    [SerializeField] private float windMultiplier = 1.5f;
 
     public static Wind Instance { get; private set; }
     private void Awake()
@@ -123,6 +124,7 @@ public class Wind : MonoBehaviour
         interactionMaterial.SetFloat("_WarpStrength", warpStrength);
         interactionMaterial.SetFloat("_WarpScale", warpScale);
         interactionMaterial.SetFloat("_WarpSpeed", warpSpeed);
+        interactionMaterial.SetFloat("_WindMultip", windMultiplier);
         Graphics.Blit(
             null,
             activeInteractionTexture,

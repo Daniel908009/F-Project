@@ -3,6 +3,7 @@ using UnityEngine;
 public class PeriscopeController : MonoBehaviour
 {
     [SerializeField] private Transform MovingPart;
+    [SerializeField] private Transform PlayerTransform;
     [SerializeField] public float moveSpeed = 1f;
     [SerializeField] public Transform maxYTransform;
     [SerializeField] public Transform minYTransform;
@@ -16,6 +17,11 @@ public class PeriscopeController : MonoBehaviour
     {
         maxY = maxYTransform.localPosition.y;
         minY = minYTransform.localPosition.y;
+    }
+    public void UpdatePeriscopeRotation()
+    {
+        MovingPart.rotation = Quaternion.Euler(-90, 0, PlayerTransform.localEulerAngles.y - 90);
+        //MovingPart.localRotation = Quaternion.Euler(-90, 0, PlayerTransform.localEulerAngles.y);
     }
     public bool MovePeriscope(float verticalInput)
     {

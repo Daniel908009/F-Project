@@ -9,6 +9,7 @@ public class TorpedoScreen : MonoBehaviour
     [SerializeField] private TMP_InputField TorpedoTypeInputField;
     [SerializeField] private Image[] SelectedTubeImages;
     [SerializeField] private Image SelectedTubePanel;
+    [SerializeField] private MapPanel mapPanel;
     private void Start()
     {
         ChangeSelectedTorpedoType(0);
@@ -63,6 +64,7 @@ public class TorpedoScreen : MonoBehaviour
             currentAngle = 0f;
         }
         currentAngle = Mathf.Round(currentAngle);
+        mapPanel.SetLineAngle(currentAngle);
         AngleInputField.text = currentAngle.ToString("F2");
     }
     public void UpdateSelectedTubeImages(float selectedTubeIndex)

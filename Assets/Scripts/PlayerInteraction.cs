@@ -1,9 +1,8 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -13,9 +12,13 @@ public class PlayerInteraction : MonoBehaviour
 
     [Header("Interaction Settings")]
     [SerializeField] private float interactDistance = 3f;
+    [SerializeField] private float autoclickInterval = 0.2f;
 
     private PlayerControls controls;
     private Interactable currentInteractable;
+    private bool autoclickButton = false;
+    private bool autoclick = false;
+    private float autoclickTimer = 0f;
 
     private void Awake()
     {
@@ -35,13 +38,36 @@ public class PlayerInteraction : MonoBehaviour
     private void Update()
     {
         CheckForInteractable();
-    }
-
-    public void OnInteract()
-    {
-        if (currentInteractable != null)
+        autoclickTimer += Time.deltaTime;
+        if (autoclick && currentInteractable != null && autoclickTimer >= autoclickInterval && autoclickButton)
         {
             currentInteractable.Interact();
+            autoclickTimer = 0f;
+        }
+        else if (autoclick && currentInteractable == null)
+        {
+            autoclick = false;
+        }
+    }
+    public void OnAutoclick()
+    {
+        autoclickButton = !autoclickButton;
+        //Debug.Log("AutoclickButton is now " + (autoclickButton ? "enabled" : "disabled"));
+    }
+    public void OnInteract(InputValue value)
+    {
+        if (currentInteractable != null && value.isPressed)
+        {
+            currentInteractable.Interact();
+            if (autoclickButton)
+            {
+                //Debug.Log("Autoclick enabled.");
+                autoclick = true;
+                autoclickTimer = 0f;
+            }
+        } else if (!value.isPressed)
+        {
+            autoclick = false;
         }
     }
 
@@ -83,5 +109,9 @@ public class PlayerInteraction : MonoBehaviour
             }
             
         }
+        /*if (currentInteractable != null)
+        {
+            interactionText.text = currentInteractable.name;
+        }*/
     }
 }

@@ -60,6 +60,7 @@ Material:
     - _WarpScale: 1
     - _WarpSpeed: 0.1
     - _WarpStrength: 0.3
+    - _WindMultip: 1.5
     m_Colors:
     - _FlowDirection: {r: 1, g: 0, b: 0, a: 0}
     - _GlobalWind: {r: -1, g: 0, b: 0, a: 0}

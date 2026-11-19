@@ -30,13 +30,22 @@
                     "id": "f00b5a5b-8c0f-47b4-872f-9faf679cc931",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "Press(behavior=2)",
                     "initialStateCheck": false
                 },
                 {
                     "name": "Zoom",
                     "type": "Button",
                     "id": "068edce8-b731-4f19-8127-23f2e4c214fc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Autoclick",
+                    "type": "Button",
+                    "id": "3ea285c0-cc3c-4c1e-849e-b5c6cb99c032",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -197,6 +206,17 @@
                     "action": "Zoom",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "fe4374bb-50af-46f7-9cb6-c1d1a50bb731",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "Press(behavior=2)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Autoclick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -347,6 +367,15 @@
                     "id": "0681d531-55fa-42c6-9758-2db86a6804d1",
                     "expectedControlType": "",
                     "processors": "",
+                    "interactions": "Press(behavior=2)",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Autoclick",
+                    "type": "Button",
+                    "id": "d71f8687-b695-41f4-872c-a8a1f23aecbf",
+                    "expectedControlType": "",
+                    "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
                 }
@@ -404,6 +433,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "db9b2b47-4583-40cb-95e1-e4cffd44d0ed",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "Press(behavior=2)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Autoclick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

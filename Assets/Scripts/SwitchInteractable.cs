@@ -3,8 +3,8 @@ using UnityEngine;
 public class SwitchInteractable : Interactable
 {
     [SerializeField] private Transform switchTransform;
-    [SerializeField] private Vector3 offRotation;
-    [SerializeField] private Vector3 onRotation;
+    [SerializeField] private float offRotation;
+    [SerializeField] private float onRotation;
 
     [SerializeField] private Material offMaterial;
     [SerializeField] private Material onMaterial;
@@ -13,12 +13,16 @@ public class SwitchInteractable : Interactable
 
     [SerializeField] private PowerCircuit powerCircuit;
 
-    private bool isOn = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private bool isOn = false;
     void Start()
     {
-        switchTransform.rotation = Quaternion.Euler(offRotation);
-        switchRenderer.material = offMaterial;
+        switchTransform.localEulerAngles = new Vector3(
+            switchTransform.localEulerAngles.x,
+            isOn ? onRotation : offRotation,
+            switchTransform.localEulerAngles.z
+        );
+        switchRenderer.material = isOn ? onMaterial : offMaterial;
+        PowerManager.Instance.SetPower(powerCircuit, isOn);
     }
 
     public override void Interact()
@@ -27,13 +31,23 @@ public class SwitchInteractable : Interactable
 
         if (isOn)
         {
-            switchTransform.rotation = Quaternion.Euler(onRotation);
+            //switchTransform.localRotation = Quaternion.Euler(0, onRotation, 0);
+            switchTransform.localEulerAngles = new Vector3(
+                switchTransform.localEulerAngles.x,
+                onRotation,
+                switchTransform.localEulerAngles.z
+            );
             switchRenderer.material = onMaterial;
             PowerManager.Instance.SetPower(powerCircuit, true);
         }
         else
         {
-            switchTransform.rotation = Quaternion.Euler(offRotation);
+            //switchTransform.localRotation = Quaternion.Euler(0, offRotation, 0);
+            switchTransform.localEulerAngles = new Vector3(
+                switchTransform.localEulerAngles.x,
+                offRotation,
+                switchTransform.localEulerAngles.z
+            );
             switchRenderer.material = offMaterial;
             PowerManager.Instance.SetPower(powerCircuit, false);
         }
@@ -51,13 +65,23 @@ public class SwitchInteractable : Interactable
         isOn = state;
         if (isOn)
         {
-            switchTransform.rotation = Quaternion.Euler(onRotation);
+            //switchTransform.localRotation = Quaternion.Euler(0, onRotation, 0);
+            switchTransform.localEulerAngles = new Vector3(
+                switchTransform.localEulerAngles.x,
+                onRotation,
+                switchTransform.localEulerAngles.z
+            );
             switchRenderer.material = onMaterial;
             PowerManager.Instance.SetPower(powerCircuit, true);
         }
         else
         {
-            switchTransform.rotation = Quaternion.Euler(offRotation);
+            //switchTransform.localRotation = Quaternion.Euler(0, offRotation, 0);
+            switchTransform.localEulerAngles = new Vector3(
+                switchTransform.localEulerAngles.x,
+                offRotation,
+                switchTransform.localEulerAngles.z
+            );
             switchRenderer.material = offMaterial;
             PowerManager.Instance.SetPower(powerCircuit, false);
         }

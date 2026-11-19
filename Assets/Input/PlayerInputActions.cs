@@ -116,13 +116,22 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""id"": ""f00b5a5b-8c0f-47b4-872f-9faf679cc931"",
                     ""expectedControlType"": """",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press(behavior=2)"",
                     ""initialStateCheck"": false
                 },
                 {
                     ""name"": ""Zoom"",
                     ""type"": ""Button"",
                     ""id"": ""068edce8-b731-4f19-8127-23f2e4c214fc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Autoclick"",
+                    ""type"": ""Button"",
+                    ""id"": ""3ea285c0-cc3c-4c1e-849e-b5c6cb99c032"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -283,6 +292,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Zoom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fe4374bb-50af-46f7-9cb6-c1d1a50bb731"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Autoclick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -433,6 +453,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""id"": ""0681d531-55fa-42c6-9758-2db86a6804d1"",
                     ""expectedControlType"": """",
                     ""processors"": """",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Autoclick"",
+                    ""type"": ""Button"",
+                    ""id"": ""d71f8687-b695-41f4-872c-a8a1f23aecbf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 }
@@ -490,6 +519,17 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""db9b2b47-4583-40cb-95e1-e4cffd44d0ed"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Autoclick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -732,6 +772,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Zoom = m_Player.FindAction("Zoom", throwIfNotFound: true);
+        m_Player_Autoclick = m_Player.FindAction("Autoclick", throwIfNotFound: true);
         // Periscope
         m_Periscope = asset.FindActionMap("Periscope", throwIfNotFound: true);
         m_Periscope_Look = m_Periscope.FindAction("Look", throwIfNotFound: true);
@@ -744,6 +785,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Chair_Exit = m_Chair.FindAction("Exit", throwIfNotFound: true);
         m_Chair_Zoom = m_Chair.FindAction("Zoom", throwIfNotFound: true);
         m_Chair_Interact = m_Chair.FindAction("Interact", throwIfNotFound: true);
+        m_Chair_Autoclick = m_Chair.FindAction("Autoclick", throwIfNotFound: true);
         // Camera
         m_Camera = asset.FindActionMap("Camera", throwIfNotFound: true);
         m_Camera_Look = m_Camera.FindAction("Look", throwIfNotFound: true);
@@ -844,6 +886,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Look;
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Zoom;
+    private readonly InputAction m_Player_Autoclick;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -871,6 +914,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Zoom".
         /// </summary>
         public InputAction @Zoom => m_Wrapper.m_Player_Zoom;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Autoclick".
+        /// </summary>
+        public InputAction @Autoclick => m_Wrapper.m_Player_Autoclick;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -909,6 +956,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Zoom.started += instance.OnZoom;
             @Zoom.performed += instance.OnZoom;
             @Zoom.canceled += instance.OnZoom;
+            @Autoclick.started += instance.OnAutoclick;
+            @Autoclick.performed += instance.OnAutoclick;
+            @Autoclick.canceled += instance.OnAutoclick;
         }
 
         /// <summary>
@@ -932,6 +982,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Zoom.started -= instance.OnZoom;
             @Zoom.performed -= instance.OnZoom;
             @Zoom.canceled -= instance.OnZoom;
+            @Autoclick.started -= instance.OnAutoclick;
+            @Autoclick.performed -= instance.OnAutoclick;
+            @Autoclick.canceled -= instance.OnAutoclick;
         }
 
         /// <summary>
@@ -1102,6 +1155,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Chair_Exit;
     private readonly InputAction m_Chair_Zoom;
     private readonly InputAction m_Chair_Interact;
+    private readonly InputAction m_Chair_Autoclick;
     /// <summary>
     /// Provides access to input actions defined in input action map "Chair".
     /// </summary>
@@ -1129,6 +1183,10 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Chair/Interact".
         /// </summary>
         public InputAction @Interact => m_Wrapper.m_Chair_Interact;
+        /// <summary>
+        /// Provides access to the underlying input action "Chair/Autoclick".
+        /// </summary>
+        public InputAction @Autoclick => m_Wrapper.m_Chair_Autoclick;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1167,6 +1225,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Interact.started += instance.OnInteract;
             @Interact.performed += instance.OnInteract;
             @Interact.canceled += instance.OnInteract;
+            @Autoclick.started += instance.OnAutoclick;
+            @Autoclick.performed += instance.OnAutoclick;
+            @Autoclick.canceled += instance.OnAutoclick;
         }
 
         /// <summary>
@@ -1190,6 +1251,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Interact.started -= instance.OnInteract;
             @Interact.performed -= instance.OnInteract;
             @Interact.canceled -= instance.OnInteract;
+            @Autoclick.started -= instance.OnAutoclick;
+            @Autoclick.performed -= instance.OnAutoclick;
+            @Autoclick.canceled -= instance.OnAutoclick;
         }
 
         /// <summary>
@@ -1464,6 +1528,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnZoom(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Autoclick" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAutoclick(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Periscope" which allows adding and removing callbacks.
@@ -1536,6 +1607,13 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnInteract(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Autoclick" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnAutoclick(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Camera" which allows adding and removing callbacks.

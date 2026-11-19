@@ -75,7 +75,10 @@ public class PlayerModeController : MonoBehaviour
     {
         characterController.enabled = false;
         transform.position = currentExitPoint.position;
-        transform.rotation = currentExitPoint.rotation;
+        if (playerInput.currentActionMap.name != "Chair")
+        {
+            transform.rotation = currentExitPoint.rotation;
+        }
         playerInput.SwitchCurrentActionMap("Player");
         characterController.enabled = true;
         characterController.detectCollisions = true;
