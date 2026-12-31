@@ -8,6 +8,7 @@ public class TorpedoLauncher : MonoBehaviour
 {
     [SerializeField] private TorpedoTube[] torpedoTubes;
     [SerializeField] private TorpedoType[] torpedoTypes;
+    [SerializeField] private TorpedoManager torpedoManager;
     public TorpedoType[] TorpedoTypes
     {
         get { return torpedoTypes; }
@@ -29,10 +30,11 @@ public class TorpedoLauncher : MonoBehaviour
         }
 
         Instance = this;
+        torpedoManager = TorpedoManager.Instance;
     }
     public void ChangeSelectedTubeIndex(float newIndex)
     {
-        if (!PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem))
+        if (!PowerManager.Instance.IsPowered(PowerCircuit.Torpedoes))
         {
             return;
         }
@@ -44,7 +46,7 @@ public class TorpedoLauncher : MonoBehaviour
     }
     public void FloodSelectedTube(System.Action<float> updateSelectedTubeImagesCallback)
     {
-        if (!PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem))
+        if (!PowerManager.Instance.IsPowered(PowerCircuit.Torpedoes))
         {
             return;
         }
@@ -55,7 +57,7 @@ public class TorpedoLauncher : MonoBehaviour
     }
     public void LoadTorpedoIntoSelectedTube(int torpedoTypeIndex, System.Action<float> updateSelectedTubeImagesCallback)
     {
-        if (torpedoTubes[(int)selectedTubeIndex].IsFlooded || !PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem))
+        if (torpedoTubes[(int)selectedTubeIndex].IsFlooded || !PowerManager.Instance.IsPowered(PowerCircuit.Torpedoes))
         {
             //Debug.Log("Cannot load torpedo into tube " + selectedTubeIndex + " because it is flooded.");
             return;
@@ -72,10 +74,10 @@ public class TorpedoLauncher : MonoBehaviour
     public void FireTorpedoFromSelectedTube(float time, float angle, System.Action<float> updateSelectedTubeImagesCallback)
     {
         TorpedoTube selectedTube = torpedoTubes[(int)selectedTubeIndex];
-        if (selectedTube.IsFlooded && selectedTube.TorpedoPrefab != null && PowerManager.Instance.IsPowered(PowerCircuit.TorpedoSystem) && !PortHandler.Instance.IsDocked())
+        if (selectedTube.IsFlooded && selectedTube.TorpedoPrefab != null && PowerManager.Instance.IsPowered(PowerCircuit.Torpedoes) && !PortHandler.Instance.IsDocked())
         {
             GameObject torpedoInstance = Instantiate(selectedTube.TorpedoPrefab, selectedTube.transform.position, selectedTube.transform.rotation);
-            torpedoInstance.GetComponent<TorpedoScript>().Init(time, angle);
+            torpedoInstance.GetComponent<TorpedoScript>().Init(time, angle, torpedoManager);
             selectedTube.TorpedoPrefab = null;
             //Debug.Log("Fired torpedo from tube " + selectedTubeIndex);
         }

@@ -166,6 +166,10 @@ public class RoomScript : MonoBehaviour
                 }else if (connection.connectionType == ConnectionType.UpConnection && otherFloodLevel > 0 && floodLevel < 1)
                 {
                     speed += 1.2f *Time.deltaTime;
+                }else if (connection.connectionType == ConnectionType.EqualHeight)
+                {
+                    float floodDifference = otherFloodLevel - floodLevel;
+                    speed += floodDifference * 0.5f;
                 }
             }
         }

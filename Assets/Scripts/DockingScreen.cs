@@ -6,6 +6,7 @@ public class DockingScreen : MonoBehaviour
 {
     [SerializeField] private TMP_Text DockingStatusText;
     [SerializeField] private TMP_Text ButtonText;
+    [SerializeField] private TMP_Text PointsText;
     [SerializeField] private Image DockingButtonImage;
     private void Update()
     {
@@ -23,10 +24,10 @@ public class DockingScreen : MonoBehaviour
         {
             DockingButtonImage.color = Color.red;
         }
+        PointsText.text = "Points: " + PointsScript.Instance.GetNumberOfPoints();
     }
     public void ToggleDocking()
     {
-        //Debug.Log("Docking button pressed.");
         if (PortHandler.Instance.IsInPort())
         {
             PortHandler.Instance.SetDocked(!PortHandler.Instance.IsDocked());

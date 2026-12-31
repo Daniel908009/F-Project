@@ -11,6 +11,7 @@ public class HatchInteractable : Interactable
 
     [Header("Animation")]
     [SerializeField] private float openSpeed = 2f;
+    [SerializeField] private AudioSource hatchSound;
 
     private bool isOpen = false;
     private bool isMoving = false;
@@ -40,6 +41,7 @@ public class HatchInteractable : Interactable
         {
             hatchPivot.localRotation = targetRotation;
             isMoving = false;
+            hatchSound.Stop();
         }
     }
 
@@ -50,7 +52,8 @@ public class HatchInteractable : Interactable
 
         isOpen = !isOpen;
         isMoving = true;
-
+        hatchSound.pitch = TimeControl.Instance.GetTimeScale();
+        hatchSound.Play();
         if (isOpen)
         {
             targetRotation = Quaternion.Euler(openRotation);

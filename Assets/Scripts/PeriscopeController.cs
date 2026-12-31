@@ -13,15 +13,19 @@ public class PeriscopeController : MonoBehaviour
 
     private float maxY;
     private float minY;
+    private float currentZrotation;
     private void Start()
     {
         maxY = maxYTransform.localPosition.y;
         minY = minYTransform.localPosition.y;
     }
+    public float GetCurrentZRotation()
+    {
+        return currentZrotation;
+    }
     public void UpdatePeriscopeRotation()
     {
-        MovingPart.rotation = Quaternion.Euler(-90, 0, PlayerTransform.localEulerAngles.y - 90);
-        //MovingPart.localRotation = Quaternion.Euler(-90, 0, PlayerTransform.localEulerAngles.y);
+        currentZrotation = PlayerTransform.localEulerAngles.y;
     }
     public bool MovePeriscope(float verticalInput)
     {

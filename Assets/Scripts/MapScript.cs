@@ -307,7 +307,7 @@ public class MapScript : MonoBehaviour
     }
     public void ChangeTerrain()
     {
-        Debug.Log("ChangeTerrain called, isTerrainVisible: " + isTerrainVisible);
+        //Debug.Log("ChangeTerrain called, isTerrainVisible: " + isTerrainVisible);
         if (isTerrainVisible)
         {
             TerrainObject.SetActive(false);
@@ -316,7 +316,7 @@ public class MapScript : MonoBehaviour
         }
         else
         {
-            Debug.Log("Enabling TerrainObject");
+            //Debug.Log("Enabling TerrainObject");
             TerrainObject.SetActive(true);
             isTerrainVisible = true;
             showTerrainText.text = "Hide Terrain";

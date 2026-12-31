@@ -2,6 +2,35 @@ using UnityEngine;
 
 public class EnemyShip : FloatingObject
 {
+    [SerializeField] private SimplifiedEnemyShipData simplifiedData;
+    [SerializeField] private Vector3 shipSize = new Vector3(10f, 5f, 30f);
+    private Autopilot autopilot;
+    public Vector3 SpawnCheckSize => shipSize;
+    public float SpawnFloatOffset => FloatingOffset;
+    private AudioSource engineSound;
+    private SonarObject sonarObject;
+    private bool manualSonar = false;
+    [SerializeField] private SpotingManager spotingManager;
+
+    public void Initialize(SimplifiedEnemyShipData data, SpotingManager manager)
+    {
+        simplifiedData = data;
+        spotingManager = manager;
+    }
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(transform.position, shipSize);
+    }
+    public SimplifiedEnemyShipData GetSimplifiedData()
+    {
+        return simplifiedData;
+    }
+    private void Awake()
+    {
+        autopilot = GetComponent<Autopilot>();
+        sonarObject = GetComponentInChildren<SonarObject>();
+    }
     private void Start()
     {
         if (aliance == Aliance.friendly)
@@ -11,6 +40,39 @@ public class EnemyShip : FloatingObject
         else if (aliance == Aliance.hostile)
         {
             logoProjector.material = hostileMaterial;
+        }
+        //EnableSonar();
+    }
+    public void ReceivedHit(Vector2 directionOfHit)
+    {
+        sonarObject.SetSonarActive(true);
+        autopilot.SetTargetDirection(directionOfHit);
+    }
+    public void EnableSonar()
+    {
+        sonarObject.SetSonarActive(true);
+        manualSonar = true;
+    }
+    public bool IsSonarActive()
+    {
+        return sonarObject.IsSonarActive();
+    }
+    public void DisableSonar()
+    {
+        sonarObject.SetSonarActive(false);
+    }
+    private void Update()
+    {
+        if (engineSound != null)
+        {
+            engineSound.pitch = TimeControl.Instance.GetTimeScale();
+        }
+        if (spotingManager != null && sonarObject != null && !manualSonar && sonarObject.IsSonarActive())
+        {
+            if (!spotingManager.HasSpottedSubmarine() || Vector3.Distance(transform.position, SubmarineWaves.Instance.GetSubmarine().transform.position) > 3000f)
+            {
+                sonarObject.SetSonarActive(false);
+            }
         }
     }
     private void FixedUpdate()
@@ -45,5 +107,10 @@ public class EnemyShip : FloatingObject
                     * currentSpeed 
                     * Time.fixedDeltaTime;
         rBody.MovePosition(newPosition);
+
+        Vector3 offset = FloatingOrigin.Instance.GetOffsetPosition();
+        simplifiedData.Position = new Vector2(transform.position.x + offset.x, transform.position.z + offset.z);
+        simplifiedData.route = autopilot.GetAllTargetPositions();
+        EnemyShipCreator.Instance.UpdateSimplifiedEnemyShipData(simplifiedData);
     }
 }

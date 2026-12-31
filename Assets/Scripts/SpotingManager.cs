@@ -1,14 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[System.Serializable]
-public struct SoundObject
-{
-    public GameObject obj;
-    public float offsetAngleLeft;
-    public float offsetAngleRight;
-}
-
 public struct RecentlyLostObject
 {
     public GameObject obj;
@@ -19,20 +11,13 @@ public class SpotingManager : MonoBehaviour
 {
     [SerializeField] private List<GameObject> spotedObjects = new List<GameObject>();
     [SerializeField] private List<RecentlyLostObject> recentlyLostObjects = new List<RecentlyLostObject>();
-    [SerializeField] private List<SoundObject> soundObjects = new List<SoundObject>();
-    public void AddSoundObject(GameObject obj, float offsetAngleLeft, float offsetAngleRight)
+    //[SerializeField] private List<GameObject> passiveSpotedObjects = new List<GameObject>();
+    [SerializeField] private List<Vector3> notSpawnedPassiveSpotedObjects = new List<Vector3>();
+    [SerializeField] private float passiveSpotDistance = 50000f;
+    [SerializeField] private GameObject Submarine;
+    public bool HasSpottedSubmarine()
     {
-        SoundObject soundObj = new SoundObject
-        {
-            obj = obj,
-            offsetAngleLeft = offsetAngleLeft,
-            offsetAngleRight = offsetAngleRight
-        };
-        soundObjects.Add(soundObj);
-    }
-    public void RemoveSoundObject(GameObject obj)
-    {
-        soundObjects.RemoveAll(x => x.obj == obj);
+        return spotedObjects.Contains(Submarine);
     }
     public void AddSpotedObject(GameObject obj)
     {
@@ -64,24 +49,32 @@ public class SpotingManager : MonoBehaviour
         }
         return uniqueSpotedObjects;
     }
+    public List<Vector3> GetPassiveSpotedObjects()
+    {
+        //List<GameObject> uniquePassiveSpotedObjects = new List<GameObject>();
+        //foreach (GameObject passiveSpotedObj in passiveSpotedObjects)
+        //{
+        //    if (!uniquePassiveSpotedObjects.Contains(passiveSpotedObj))
+        //    {
+        //        uniquePassiveSpotedObjects.Add(passiveSpotedObj);
+        //    }
+        //}
+        //List<Vector3> passiveSpotedPositions = uniquePassiveSpotedObjects.ConvertAll(obj => obj.transform.position);
+        return notSpawnedPassiveSpotedObjects;
+    }
     public List<RecentlyLostObject> GetRecentlyLostObjects()
     {
         return recentlyLostObjects;
     }
-    public List<SoundObject> GetSoundObjects()
-    {
-        List<SoundObject> uniqueSoundObjects = new List<SoundObject>();
-        foreach (SoundObject soundObj in soundObjects)
-        {
-            if (!uniqueSoundObjects.Exists(x => x.obj == soundObj.obj))
-            {
-                uniqueSoundObjects.Add(soundObj);
-            }
-        }
-        return uniqueSoundObjects;
-    }
     private void Update()
     {
+        for (int i = spotedObjects.Count - 1; i >= 0; i--)
+        {
+            if (spotedObjects[i] == null)
+            {
+                spotedObjects.RemoveAt(i);
+            }
+        }
         for (int i = recentlyLostObjects.Count - 1; i >= 0; i--)
         {
             RecentlyLostObject lostObj = recentlyLostObjects[i];
@@ -93,6 +86,44 @@ public class SpotingManager : MonoBehaviour
             else
             {
                 recentlyLostObjects[i] = lostObj;
+            }
+        }
+        /*FloatingObject[] enemies = EnemyManager.Instance.GetEnemyShipsFloatingObjects();
+        foreach (FloatingObject enemy in enemies)
+        {
+            if (!passiveSpotedObjects.Contains(enemy.gameObject))
+            {
+                float distance = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distance <= passiveSpotDistance)
+                {
+                    passiveSpotedObjects.Add(enemy.gameObject);
+                }
+            }else if (passiveSpotedObjects.Contains(enemy.gameObject))
+            {
+                float distance = Vector3.Distance(transform.position, enemy.transform.position);
+                if (distance > passiveSpotDistance)
+                {
+                    passiveSpotedObjects.Remove(enemy.gameObject);
+                }
+            }
+        }*/
+        List<SimplifiedEnemyShipData> simplifiedShips = EnemyShipCreator.Instance.GetSimplifiedEnemyShips();
+        Vector3 offset = FloatingOrigin.Instance.GetOffsetPosition();
+        if (Submarine == null)
+        {
+            return;
+        }
+        Vector2 submarinePosition = new Vector2(Submarine.transform.position.x + offset.x, Submarine.transform.position.z + offset.z);
+        notSpawnedPassiveSpotedObjects.Clear();
+        foreach (SimplifiedEnemyShipData ship in simplifiedShips)
+        {
+            if (!notSpawnedPassiveSpotedObjects.Contains(ship.Position))
+            {
+                float distance = Vector2.Distance(new Vector2(submarinePosition.x, submarinePosition.y), ship.Position);
+                if (distance <= passiveSpotDistance)
+                {
+                    notSpawnedPassiveSpotedObjects.Add(ship.Position);
+                }
             }
         }
     }

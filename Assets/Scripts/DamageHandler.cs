@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class DamageHandler : MonoBehaviour
@@ -5,12 +6,14 @@ public class DamageHandler : MonoBehaviour
     private RoomScript[] rooms = null;
     public RoomScript[] Rooms { get { return rooms; } }
     [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private AlarmScreen alarmScreen;
+    [SerializeField] private bool isEnemyShip = false;
     private void Awake()
     {
         rooms = GetComponentsInChildren<RoomScript>();
     }
 
-    public void Hit(Vector3 vector, float damageDistance, float damageAmountAtCenter)
+    public void Hit(Vector3 vector, float damageDistance, float damageAmountAtCenter, Vector2 directionOfHit = default(Vector2))
     {
         FloatingObject floatingObject = GetComponent<FloatingObject>();
         //Debug.Log("DamageHandler Hit called");
@@ -25,8 +28,19 @@ public class DamageHandler : MonoBehaviour
             {
                 float damageAmount = Mathf.Lerp(damageAmountAtCenter, 0f, distance / damageDistance);
                 room.SetDamageLevel(damageAmount * 10f);
-                floatingObject.HullHealth -= damageAmount;
+                floatingObject.HullHealth -= 15f * damageAmount;
                 //Debug.Log("Room " + room.name + " damaged by " + damageAmount + " at distance " + distance);
+            }
+        }
+        if (alarmScreen != null)
+        {
+            alarmScreen.ActivateHitAlarm();
+        }
+        if (isEnemyShip)
+        {
+            EnemyShip enemyShip = GetComponent<EnemyShip>();
+            if (enemyShip != null && directionOfHit != Vector2.zero){
+                enemyShip.ReceivedHit(directionOfHit);
             }
         }
     }
@@ -54,12 +68,17 @@ public class DamageHandler : MonoBehaviour
                 if (floatingObject is SubmarineWaves)
                 {
                     SubmarineWaves.Instance.enabled = false;
+                    PlayerUIController.Instance.ShowGameOverUI();
+                    PlayerMovement.Instance.enabled = false;
                 }
                 else if (floatingObject is EnemyShip)
                 {
                     EnemyShip enemyShip = floatingObject as EnemyShip;
+                    enemyShip.DisableSonar();
                     EnemyManager.Instance.RemoveEnemyShip(enemyShip);
+                    EnemyShipCreator.Instance.DestroyedShipWithID(enemyShip.GetSimplifiedData().shipID);
                 }
+                PointsScript.Instance.AddPoints(40);
                 Destroy(gameObject);
             }
         }

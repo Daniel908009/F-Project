@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class OceanTexture : MonoBehaviour
@@ -65,43 +66,74 @@ public class OceanTexture : MonoBehaviour
         RenderTexture.active = null;
         return texture;
     }
-
+    private void SetWaveScriptHeight(RenderTexture texture)
+    {
+        RenderTexture.active = texture;
+        Texture2D tempTexture = new Texture2D(1, 1, TextureFormat.RGBA32, false);
+        tempTexture.ReadPixels(new Rect(texture.width / 2, texture.height / 2, 1, 1), 0, 0);
+        tempTexture.Apply();
+        Color pixelColor = tempTexture.GetPixel(0, 0);
+        float value = pixelColor.g;
+        RenderTexture.active = null;
+        if (WaveScript.Instance != null)
+        {
+            WaveScript.Instance.SetInteractionWakeHeight(value);
+        }
+    }
     private void Update()
     {
         if (submarine != null)
         {
             Vector3 wakePos = submarine.WakePosition.position;
 
-            //ClearInteractionTexture();
-            float strength = 1f - (SubmarineWaves.Instance.GetCurrentDepth() / 5f) * 0.75f;
-            strength = Mathf.Clamp01(strength);
-            //Debug.Log("Angles: " + submarine.Hull.rotation.eulerAngles.y);
             float strengthWake = submarine.CurrentSpeed / submarine.MaximumSpeed;
             //Debug.Log("strengthWake: " + strengthWake);
             float magnitude = submarine.MaxWake / WaveScript.Instance.MaxWakeHeight;
-            DrawInteraction(submarine, wakePos, submarine.transform.rotation.eulerAngles.y, strength, strengthWake, magnitude);
+            DrawInteraction(submarine, wakePos, submarine.transform.rotation.eulerAngles.y, strengthWake, magnitude);
             AccumulateTextures();
             useFirstTexture = !useFirstTexture;
         }
-        EnemyShip[] enemyShips = EnemyManager.Instance.GetEnemyShips();
-        foreach (EnemyShip enemyShip in enemyShips)
-        {
-            if (enemyShip == null)
+        if (TorpedoManager.Instance != null){
+            EnemyShip[] enemyShips = EnemyManager.Instance.GetEnemyShips();
+            foreach (EnemyShip enemyShip in enemyShips)
             {
-                continue;
+                if (enemyShip == null)
+                {
+                    continue;
+                }
+                Vector3 enemyWakePos = enemyShip.WakePosition.position;
+                float enemyStrengthWake = enemyShip.CurrentSpeed / enemyShip.MaximumSpeed;
+                float enemyMagnitude = enemyShip.MaxWake / WaveScript.Instance.MaxWakeHeight;
+                DrawInteraction(enemyShip, enemyWakePos, enemyShip.transform.rotation.eulerAngles.y, enemyStrengthWake, enemyMagnitude);
+                AccumulateTextures();
+                useFirstTexture = !useFirstTexture;
             }
-            Vector3 enemyWakePos = enemyShip.WakePosition.position;
-            float enemyStrength = 1f - (enemyShip.CurrentDepth / 5f) * 0.75f;
-            enemyStrength = Mathf.Clamp01(enemyStrength);
-            float enemyStrengthWake = enemyShip.CurrentSpeed / enemyShip.MaximumSpeed;
-            float enemyMagnitude = enemyShip.MaxWake / WaveScript.Instance.MaxWakeHeight;
-            DrawInteraction(enemyShip, enemyWakePos, enemyShip.transform.rotation.eulerAngles.y, enemyStrength, enemyStrengthWake, enemyMagnitude);
-            AccumulateTextures();
-            useFirstTexture = !useFirstTexture;
         }
-
+        if (TorpedoManager.Instance != null)
+        {
+            List<GameObject> torpedoes = TorpedoManager.Instance.GetTorpedos();
+            foreach (GameObject torpedo in torpedoes)
+            {
+                if (torpedo == null)
+                {
+                    continue;
+                }
+                TorpedoScript torpedoScript = torpedo.GetComponent<TorpedoScript>();
+                if (torpedoScript == null)
+                {
+                    continue;
+                }
+                Vector3 torpedoWakePos = torpedoScript.WakePosition.position;
+                float torpedoStrengthWake = torpedoScript.CurrentSpeed / torpedoScript.MaximumSpeed;
+                float torpedoMagnitude = torpedoScript.MaxWake / WaveScript.Instance.MaxWakeHeight;
+                DrawInteraction(torpedoScript, torpedoWakePos, torpedo.transform.rotation.eulerAngles.y, torpedoStrengthWake, torpedoMagnitude);
+                AccumulateTextures();
+                useFirstTexture = !useFirstTexture;
+            }
+        }
         waterMaterial.SetTexture("_InteractionTexture", useFirstTexture ? interactionTexture : interactionTexture2);
         //waterMaterial.SetTexture("_InteractionTexture", activeInteractionTexture);
+        SetWaveScriptHeight(useFirstTexture ? interactionTexture2 : interactionTexture);
         ClearInteractionTexture(useFirstTexture ? interactionTexture2 : interactionTexture);
         useFirstTexture = !useFirstTexture;
         // writing pixel 100 100 debug
@@ -136,43 +168,19 @@ public class OceanTexture : MonoBehaviour
 
         RenderTexture.active = null;
     }
-    private void DrawInteraction(FloatingObject fObject, Vector3 wakePosition, float rotation, float strength, float strengthWake, float magnitude)
+    private void DrawInteraction(FloatingObject fObject, Vector3 wakePosition, float rotation, float strengthWake, float magnitude)
     {
 
         interactionMaterial.SetFloat(
             "_WakeEdgeSharpness",
             fObject.WakeEdgeSharpness
         );
-        Vector2 uv = WorldToInteractionUV(fObject.Hull.position);
         Vector2 wakeUV = WorldToInteractionUV(wakePosition);
 
         //Debug.Log($"Position: {position} | UV: {uv} | Rotation: {rotation}");
         float radians = rotation * Mathf.Deg2Rad;
 
         //Debug.Log($"Submarine Position: {position} | Submarine UV: {uv} | Submarine Rotation: {rotation} | Submarine Radians: {radians}");
-        interactionMaterial.SetVector(
-            "_InteractionPosition",
-            uv
-        );
-
-        interactionMaterial.SetFloat(
-            "_InteractionRotation",
-            -radians
-        );
-
-        interactionMaterial.SetFloat(
-            "_InteractionWidth",
-            fObject.InteractionWidth
-        );
-
-        interactionMaterial.SetFloat(
-            "_InteractionLength",
-            fObject.InteractionLength
-        );
-        interactionMaterial.SetFloat(
-            "_InteractionStrength",
-            strength
-        );
 
         //Debug.Log($"Wake Position: {wakePosition} | Wake UV: {wakeUV}");
         interactionMaterial.SetVector(

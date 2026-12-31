@@ -33,6 +33,10 @@ public class SubDroneControl : MonoBehaviour
     }
     public void SetDistance(float newDistance)
     {
+        if (!PowerManager.Instance.IsPowered(PowerCircuit.Drones))
+        {
+            return;
+        }
         if (newDistance < minDistance)
         {
             newDistance = minDistance;
@@ -53,7 +57,8 @@ public class SubDroneControl : MonoBehaviour
     private void Update()
     {
         spawnTimer += Time.deltaTime;
-        if (dronesDeployed && spawnTimer >= droneSpawnTime && drones.Count < numberOfDrones)
+        // and the drone spawn position is above water
+        if (dronesDeployed && spawnTimer >= droneSpawnTime && drones.Count < numberOfDrones && WaveScript.Instance.CalculateWave(droneSpawnPoint.position).y < droneSpawnPoint.position.y)
         {
             GameObject droneObject = Instantiate(dronePrefab, droneSpawnPoint.position, Quaternion.identity);
             FriendlyDrone drone = droneObject.GetComponent<FriendlyDrone>();
@@ -74,6 +79,11 @@ public class SubDroneControl : MonoBehaviour
         }
         if (dronesDeployed)
         {
+            if (!PowerManager.Instance.IsPowered(PowerCircuit.Drones))
+            {
+                RecallAllDrones();
+                return;
+            }
             bool allDronesAtTarget = true;
             foreach (FriendlyDrone drone in drones)
             {
@@ -134,10 +144,18 @@ public class SubDroneControl : MonoBehaviour
     }
     public void DeployAllDrones()
     {
+        if (!PowerManager.Instance.IsPowered(PowerCircuit.Drones) || WaveScript.Instance.CalculateWave(droneSpawnPoint.position).y > droneSpawnPoint.position.y)
+        {
+            return;
+        }
         dronesDeployed = true;
     }
     public void RecallAllDrones()
     {
+        if (!PowerManager.Instance.IsPowered(PowerCircuit.Drones) || WaveScript.Instance.CalculateWave(droneSpawnPoint.position).y > droneSpawnPoint.position.y)
+        {
+            return;
+        }
         dronesDeployed = false;
         foreach (FriendlyDrone drone in drones)
         {
@@ -146,7 +164,7 @@ public class SubDroneControl : MonoBehaviour
                 Vector2 targetPos = new Vector2(droneSpawnPoint.position.x, droneSpawnPoint.position.z);
                 targetPos += new Vector2(FloatingOrigin.Instance.GetOffsetPosition().x, FloatingOrigin.Instance.GetOffsetPosition().z);
                 drone.SetTargetPosition(targetPos);
-                drone.SetHeight(droneSpawnPoint.position.y);
+                drone.SetHeight(30f);
             }
         }
     }

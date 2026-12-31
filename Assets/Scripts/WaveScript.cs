@@ -17,6 +17,7 @@ public class WaveScript : MonoBehaviour
     [SerializeField] private float windRotationSpeed = 0.05f;
     [SerializeField] private float speedChangeSpeed = 0.05f;
     [SerializeField] private float minimumSpeed = 0.25f;
+    [SerializeField] private float maximumSpeed = 1f;
     [SerializeField] private float wavelengthChangeSpeed = 0.005f;
     [SerializeField] private float waveAmplitudeChangeSpeed = 0.005f;
     [SerializeField] private float waveMinimumAmplitude = 0.5f;
@@ -79,17 +80,17 @@ public class WaveScript : MonoBehaviour
         waves[0].direction = Vector2.Lerp(waves[0].direction, direction, windRotationSpeed * Time.deltaTime);
         waves[0].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[0].amplitude, amplitude, waveAmplitudeChangeSpeed * Time.deltaTime));
         waves[0].wavelength = Mathf.Lerp(waves[0].wavelength, wavelength, wavelengthChangeSpeed * Time.deltaTime);
-        waves[0].speed = Mathf.Max(minimumSpeed, Mathf.Lerp(waves[0].speed, speed, speedChangeSpeed * Time.deltaTime));
+        waves[0].speed = Mathf.Clamp(Mathf.Lerp(waves[0].speed, speed, speedChangeSpeed * Time.deltaTime), minimumSpeed, maximumSpeed);
         
         waves[1].direction = Vector2.Lerp(waves[1].direction, new Vector2(-direction.y, direction.x), windRotationSpeed * Time.deltaTime);
         waves[1].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[1].amplitude, amplitude/3, waveAmplitudeChangeSpeed * Time.deltaTime));
         waves[1].wavelength = Mathf.Lerp(waves[1].wavelength, wavelength * 0.75f, wavelengthChangeSpeed * Time.deltaTime);
-        waves[1].speed = Mathf.Max(minimumSpeed/2, Mathf.Lerp(waves[1].speed, speed/2, speedChangeSpeed * Time.deltaTime));
+        waves[1].speed = Mathf.Clamp(Mathf.Lerp(waves[1].speed, speed/2, speedChangeSpeed * Time.deltaTime), minimumSpeed, maximumSpeed);
 
         waves[2].direction = Vector2.Lerp(waves[2].direction, new Vector2(-direction.y, -direction.x), windRotationSpeed * Time.deltaTime);
         waves[2].amplitude = Mathf.Max(waveMinimumAmplitude, Mathf.Lerp(waves[2].amplitude, amplitude/3, waveAmplitudeChangeSpeed * Time.deltaTime));
         waves[2].wavelength = Mathf.Lerp(waves[2].wavelength, wavelength * 0.75f, wavelengthChangeSpeed * Time.deltaTime);
-        waves[2].speed = Mathf.Max(minimumSpeed/2, Mathf.Lerp(waves[2].speed, speed/2, speedChangeSpeed * Time.deltaTime));
+        waves[2].speed = Mathf.Clamp(Mathf.Lerp(waves[2].speed, speed/2, speedChangeSpeed * Time.deltaTime), minimumSpeed, maximumSpeed);
     
     }
 
@@ -146,6 +147,11 @@ public class WaveScript : MonoBehaviour
             }
         }
     }
+    private float interactionWakeHeight = 0f;
+    public void SetInteractionWakeHeight(float lerpValue)
+    {
+        interactionWakeHeight = Mathf.Lerp(0f, maxWakeHeight, lerpValue);
+    }
     public Vector3 CalculateWave(Vector3 vertex)
     {
         //Debug.Log("Calculating wave for vertex: " + vertex);
@@ -183,7 +189,7 @@ public class WaveScript : MonoBehaviour
             float amplitude = wave.amplitude / waves.Length;
 
             displacement.x += direction.x * amplitude * cosPhase;
-            displacement.y += amplitude * sinPhase;
+            displacement.y += amplitude * sinPhase + interactionWakeHeight/waves.Length;
             displacement.z += direction.y * amplitude * cosPhase;
             
             //displacement.y = Mathf.Sin(waveTime);

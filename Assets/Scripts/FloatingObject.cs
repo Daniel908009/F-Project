@@ -35,15 +35,12 @@ public class FloatingObject : MonoBehaviour
     [SerializeField] protected float desiredTurning = 0f;
     [SerializeField] protected float currentTurning = 0f;
     [SerializeField] protected float maximumTurning = 1f;
+    public float MaximumTurning => maximumTurning;
     [SerializeField] protected float turningChangeSpeed = 1f;
 
     [SerializeField] protected float FloatingOffset = 3.5f;
     [SerializeField] protected float tiltStrength = 0.4f;
 
-    [SerializeField] protected float InteractionWidthValue = 0.0125f;
-    public float InteractionWidth => InteractionWidthValue;
-    [SerializeField] protected float InteractionLengthValue = 0.05f;
-    public float InteractionLength => InteractionLengthValue;
     [SerializeField] protected float WakeLengthValue = 0.3f;
     public float WakeLength => WakeLengthValue;
     [SerializeField] protected float WakeAngleValue = 0.5f;
@@ -59,6 +56,8 @@ public class FloatingObject : MonoBehaviour
     [SerializeField] protected float numberOfRoomsToSinking = 3f;
 
     [SerializeField] protected float hullHealth = 100f;
+    [SerializeField] protected float maxHullHealth = 100f;
+    public float MaxHullHealth => maxHullHealth;
     [SerializeField] protected Aliance aliance;
     [SerializeField] protected DecalProjector logoProjector;
     [SerializeField] protected Material friendlyMaterial;
@@ -107,7 +106,7 @@ public class FloatingObject : MonoBehaviour
         {
             CollisionStop();
             this.GetComponent<DamageHandler>()?.Hit(collision.contacts[0].point, 20f, 1f);
-        }else if (collision.gameObject.GetComponentInParent<FloatingObject>() != null)
+        }else if (collision.gameObject.GetComponentInParent<FloatingObject>() != null && collision.gameObject.GetComponentInParent<TorpedoScript>() == null)
         {
             FloatingObject otherFloatingObject = collision.gameObject.GetComponentInParent<FloatingObject>();
             CollisionStop();
@@ -129,7 +128,6 @@ public class FloatingObject : MonoBehaviour
             desiredDepth = 0f;
         }
     }
-
     protected Quaternion RotateFunction(Vector3 waterNormal)
     {
         float speedMultiplier = Mathf.Lerp(
@@ -175,5 +173,60 @@ public class FloatingObject : MonoBehaviour
 
         //Debug.Log("Sinking variable: " + sinkingVariable + " currentFlooding: " + currentFlooding + " numberOfRoomsToSinking: " + numberOfRoomsToSinking + " totalFlood: " + totalFlood);
         return Mathf.Clamp(1f - sinkingVariable, 0f, 2f);
+    }
+    public void ChangeDesiredDepth(float change)
+    {
+        desiredDepth += change;
+        if (desiredDepth < 0f)
+        {
+            desiredDepth = 0f;
+        }
+    }
+    public float GetDesiredDepth()
+    {
+        return desiredDepth;
+    }
+    public float GetCurrentDepth()
+    {
+        return currentDepth;
+    }
+    public float GetCurrentYRotation()
+    {
+        return rBody.rotation.eulerAngles.y;
+    }
+    public void ChangeDesiredSpeed(float change)
+    {
+        desiredSpeed += change;
+        desiredSpeed = Mathf.Clamp(desiredSpeed, -maximumReverseSpeed, maximumSpeed);
+    }
+    public void ChangeTurning(float change)
+    {
+        desiredTurning += change;
+        desiredTurning = Mathf.Clamp(desiredTurning, -maximumTurning, maximumTurning);
+        desiredTurning = Mathf.Round(desiredTurning * 10f) / 10f;
+    }
+    public void SetDesiredTurning(float value)
+    {
+        desiredTurning = Mathf.Clamp(value, -maximumTurning, maximumTurning);
+    }
+    public void SetDesiredSpeed(float value)
+    {
+        desiredSpeed = Mathf.Clamp(value, -maximumReverseSpeed, maximumSpeed);
+    }
+    public float GetDesiredSpeed()
+    {
+        return desiredSpeed;
+    }
+    public float GetCurrentSpeed()
+    {
+        return currentSpeed;
+    }
+    public float GetTurning()
+    {
+        return desiredTurning;
+    }
+    public float GetCurrentTurning()
+    {
+        return currentTurning;
     }
 }

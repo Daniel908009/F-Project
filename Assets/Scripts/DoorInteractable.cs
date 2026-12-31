@@ -9,6 +9,8 @@ public class DoorInteractable : Interactable
 
     [SerializeField] private float moveSpeed = 2f;
 
+    private AudioSource doorSound;
+
     private Vector3 targetPosition;
     private bool isOpen = false;
     private bool isMoving;
@@ -16,7 +18,7 @@ public class DoorInteractable : Interactable
     private void Start()
     {
         targetPosition = closedPosition;
-
+        doorSound = GetComponent<AudioSource>();
         if (door != null)
             door.localPosition = closedPosition;
     }
@@ -45,6 +47,9 @@ public class DoorInteractable : Interactable
 
         isOpen = !isOpen;
         isMoving = true;
+
+        doorSound.pitch = TimeControl.Instance.GetTimeScale();
+        doorSound.Play();
 
         if (isOpen)
             targetPosition = closedPosition + openOffset;

@@ -37,13 +37,21 @@ public class TorpedoScreen : MonoBehaviour
         }
         TimeInputField.text = currentTime.ToString("F2");
     }
+    public void SetAngle()
+    {
+        float currentAngle;
+        if(float.TryParse(AngleInputField.text, out currentAngle))
+        {
+            currentAngle = Mathf.Repeat(currentAngle, 360f);
+            mapPanel.SetLineAngle(currentAngle);
+        }
+    }
     public void ChangeAngle(float change)
     {
         float currentAngle;
         if (change == 0f)
         {
-            currentAngle = SubmarineWaves.Instance.GetCurrentYRotation();
-            currentAngle = Mathf.Round(currentAngle);
+            currentAngle = 0;
             AngleInputField.text = currentAngle.ToString("F2");
             return;
         }
@@ -147,16 +155,18 @@ public class TorpedoScreen : MonoBehaviour
     }
     public void FireTorpedoFromSelectedTube()
     {
-        float time = 0f;
+        float time = 2f;
         float angle = 0f;
         if (!float.TryParse(TimeInputField.text, out time))
         {
-            time = 0f;
+            time = 2f;
         }
         if (!float.TryParse(AngleInputField.text, out angle))
         {
             angle = SubmarineWaves.Instance.GetCurrentYRotation();
         }
+        angle += SubmarineWaves.Instance.GetCurrentYRotation();
+        angle = Mathf.Repeat(angle, 360f);
         TorpedoLauncher.Instance.FireTorpedoFromSelectedTube(time, angle, UpdateSelectedTubeImages);
     }
 }

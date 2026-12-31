@@ -8,6 +8,7 @@ public class SubmarineWaves : FloatingObject
 
     [SerializeField] protected float fadeStartDistance = 0f;
     [SerializeField] protected float fadeEndDistance = -10f;
+    private Autopilot autopilot;
 
     public static SubmarineWaves Instance { get; private set; }
     private void Awake()
@@ -20,6 +21,15 @@ public class SubmarineWaves : FloatingObject
         {
             Instance = this;
         }
+        if (autopilot == null)
+        {
+            autopilot = GetComponent<Autopilot>();
+        }
+        if (autopilot != null)
+            autopilot.ChangeAutopilotStatus(false);
+
+        rBody.solverIterations = 12;
+        rBody.solverVelocityIterations = 8;
     }
     private void Start()
     {
@@ -30,7 +40,7 @@ public class SubmarineWaves : FloatingObject
     {
         var (averageWaveHeight, posA, posB, posC, posD) = GetAverageHeight(samplePointA.position, samplePointB.position, samplePointC.position, samplePointD.position);
 
-        if (PowerManager.Instance.IsPowered(PowerCircuit.EngineRoom) && !PortHandler.Instance.IsDocked())
+        if (PowerManager.Instance != null && PowerManager.Instance.IsPowered(PowerCircuit.Engines) && !PortHandler.Instance.IsDocked())
         {
             currentDepth = Mathf.MoveTowards(currentDepth, desiredDepth, Time.fixedDeltaTime * depthChangeSpeed);
             currentSpeed = Mathf.MoveTowards(currentSpeed, desiredSpeed, Time.fixedDeltaTime * speedChangeSpeed);
@@ -43,7 +53,7 @@ public class SubmarineWaves : FloatingObject
         }
         //Debug.Log("sinking variable: " + GetSinkingVariable());
         float sinkingVariable = GetSinkingVariable();
-        if (!PowerManager.Instance.IsPowered(PowerCircuit.EngineRoom))
+        if (PowerManager.Instance != null && !PowerManager.Instance.IsPowered(PowerCircuit.Engines))
         {
             sinkingVariable -= 1f;
             if (sinkingVariable < 0f)
@@ -82,61 +92,20 @@ public class SubmarineWaves : FloatingObject
         //Debug.Log("Submarine Position: " + rBody.position);
         rBody.MovePosition(newPosition); 
 
-        PlayerMovement.Instance.ApplySubRotation(rotationDelta, lastTransform);
+        if (PlayerMovement.Instance != null)
+            PlayerMovement.Instance.ApplySubRotation(rotationDelta, lastTransform);
 
         lastRotation = currentRotation;
         Vector3 difference = rBody.position - lastTransform;
         //Debug.Log($"Submarine Position: {rBody.position}, Last Position: {lastTransform}, Difference: {difference}");
-        PlayerMovement.Instance.MoveWithSub(difference);
+        if (PlayerMovement.Instance != null)
+            PlayerMovement.Instance.MoveWithSub(difference);
         //Debug.Log($"Sub Movement from sub script: {difference}");
         lastTransform = rBody.position;
     }
     public void ChangePositionByOffset(Vector3 offset)
     {
         lastTransform -= offset;
-    }
-    public void ChangeDesiredDepth(float change)
-    {
-        desiredDepth += change;
-        if (desiredDepth < 0f)
-        {
-            desiredDepth = 0f;
-        }
-    }
-    public float GetDesiredDepth()
-    {
-        return desiredDepth;
-    }
-    public float GetCurrentDepth()
-    {
-        return currentDepth;
-    }
-    public float GetCurrentYRotation()
-    {
-        return rBody.rotation.eulerAngles.y;
-    }
-    public void ChangeDesiredSpeed(float change)
-    {
-        desiredSpeed += change;
-        desiredSpeed = Mathf.Clamp(desiredSpeed, -maximumReverseSpeed, maximumSpeed);
-    }
-    public void ChangeTurning(float change)
-    {
-        desiredTurning += change;
-        desiredTurning = Mathf.Clamp(desiredTurning, -maximumTurning, maximumTurning);
-        desiredTurning = Mathf.Round(desiredTurning * 10f) / 10f;
-    }
-    public float GetDesiredSpeed()
-    {
-        return desiredSpeed;
-    }
-    public float GetCurrentSpeed()
-    {
-        return currentSpeed;
-    }
-    public float GetTurning()
-    {
-        return desiredTurning;
     }
     public GameObject GetSubmarine()
     {

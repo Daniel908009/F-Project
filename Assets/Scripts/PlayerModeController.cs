@@ -10,6 +10,7 @@ public class PlayerModeController : MonoBehaviour
     [SerializeField] private Transform playerTransform;
     [SerializeField] private Transform periscopeCamera;
     [SerializeField] private Transform Submarine;
+    [SerializeField] private PeriscopeController periscopeController;
 
     private Transform currentExitPoint;
 
@@ -50,6 +51,7 @@ public class PlayerModeController : MonoBehaviour
         CameraController.Instance.ZoomCamera(CameraController.Instance.normalFOV);
         Environment.Instance.playerInsideSub = false;
         OceanVisibilityTrigger.Instance.OceanVisible(true);
+        transform.rotation = Quaternion.Euler(0f, periscopeController.GetCurrentZRotation(), 0f);
         characterController.enabled = true;
     }
     public void EnterCamera(Transform cameraPosition, Transform exitPoint)

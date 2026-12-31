@@ -235,15 +235,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -160.4022
+      value: -39.008324
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 397.9193
+      value: 472.65662
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
       propertyPath: m_LocalRotation.w
@@ -300,6 +300,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6456807440105248845}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5052773410210663999}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4390981756723386093}
   m_SourcePrefab: {fileID: 100100000, guid: 94d40df6f319e092aa399f05f4e7a01d, type: 3}
 --- !u!4 &6253792895013636708 stripped
 Transform:
@@ -324,4 +330,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaticObject
   saveID: Port
+  faction: 0
   Save: 0
+--- !u!114 &5052773410210663999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6738017457632841950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9390b0e1396ac3c63beb4d349dbaf041, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PortScript
+--- !u!114 &4390981756723386093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6738017457632841950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8db7e54cfbca9b049c625585f708c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaticObjectDamageHandler

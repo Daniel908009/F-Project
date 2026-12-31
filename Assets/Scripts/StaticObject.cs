@@ -1,10 +1,24 @@
 using UnityEngine;
 
+public enum Faction
+{
+    Friendly,
+    Enemy
+}
+
 public class StaticObject : MonoBehaviour
 {
     [SerializeField] private string saveID;
+    [SerializeField] private Faction faction;
     [SerializeField] private bool Save;
     private bool isSaved = false;
+
+    public void SetFaction(Faction newFaction){
+        faction = newFaction;
+    }
+    public Faction GetFaction(){
+        return faction;
+    }
 
     private void Update()
     {
@@ -26,6 +40,7 @@ public class StaticObject : MonoBehaviour
         float chunkY = chunk.GetChunkY();
         Vector3 localPositionInChunk = transform.localPosition;
         Quaternion rotationInChunk = transform.localRotation;
-        StaticObjectLoader.Instance.SaveStaticObjectToChunk(chunkX, chunkY, saveID, localPositionInChunk, rotationInChunk);
+        string name = gameObject.name;
+        StaticObjectLoader.Instance.SaveStaticObjectToChunk(chunkX, chunkY, saveID, faction, localPositionInChunk, rotationInChunk, name);
     }
 }

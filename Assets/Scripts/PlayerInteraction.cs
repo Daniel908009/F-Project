@@ -56,7 +56,7 @@ public class PlayerInteraction : MonoBehaviour
     }
     public void OnInteract(InputValue value)
     {
-        if (currentInteractable != null && value.isPressed)
+        if (currentInteractable != null && value.isPressed && PlayerUIController.Instance.IsPaused == false)
         {
             currentInteractable.Interact();
             if (autoclickButton)

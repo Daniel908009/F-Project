@@ -3,26 +3,31 @@ using UnityEngine;
 public class TorpedoScript : FloatingObject
 {
     [SerializeField] private GameObject explosionPrefab;
+    [SerializeField] private TorpedoManager torpedoManager;
     private float timeUntil = -1f;
     private float distanceTraveled = 0f;
     private float desiredAngle = 0f;
     private GameObject target = null;
-    private float MaximumDistance = 2000f;
-    public void Init(float time, float angle)
+    private float MaximumDistance = 12000f;
+    private float holdDepthForSeconds = 0f;
+    public void Init(float time, float angle, TorpedoManager torpedoManager, float holdDepthForSeconds = 0f)
     {
         timeUntil = time;
         desiredAngle = angle;
-        TorpedoManager.Instance.AddTorpedo(gameObject);
+        this.torpedoManager = torpedoManager;
+        this.holdDepthForSeconds = holdDepthForSeconds;
+        torpedoManager.AddTorpedo(gameObject);
     }
     private GameObject FindTarget()
     {
         System.Collections.Generic.List<FloatingObject> floatingObjects = new System.Collections.Generic.List<FloatingObject>(EnemyManager.Instance.GetEnemyShipsFloatingObjects());
-        floatingObjects.Add(SubmarineWaves.Instance.GetSubmarine().GetComponent<FloatingObject>());
+        if (SubmarineWaves.Instance.GetSubmarine() != null)
+            floatingObjects.Add(SubmarineWaves.Instance.GetSubmarine().GetComponent<FloatingObject>());
         System.Collections.Generic.List<GameObject> targetPoints = new System.Collections.Generic.List<GameObject>();
         Transform[] targetPointsTemp;
         foreach (FloatingObject ship in floatingObjects)
         {
-            if (Vector3.Distance(transform.position, ship.transform.position) > 1000f){
+            if (Vector3.Distance(transform.position, ship.transform.position) > 300f){
                 targetPointsTemp = ship.GetTargetPoints();
                 foreach (Transform point in targetPointsTemp)
                 {
@@ -49,13 +54,17 @@ public class TorpedoScript : FloatingObject
         }
         return bestTarget != null ? bestTarget.gameObject : null;
     }
+    float depthToTarget = 0f;
     private void FixedUpdate()
     {
         if (distanceTraveled > MaximumDistance)
         {
             GameObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
             explosion.SetActive(true);
-            TorpedoManager.Instance.RemoveTorpedo(gameObject);
+            if (torpedoManager != null)
+            {
+                torpedoManager.RemoveTorpedo(gameObject);
+            }
             Destroy(gameObject);
             return;
         }
@@ -67,11 +76,20 @@ public class TorpedoScript : FloatingObject
                 timeUntil = 0f;
             }
         }
+        if (holdDepthForSeconds > 0f)
+        {
+            holdDepthForSeconds -= Time.fixedDeltaTime;
+            if (holdDepthForSeconds < 0f)
+            {
+                holdDepthForSeconds = 0f;
+            }
+        }
         if (target != null)
         {
             Vector3 directionToTarget = (target.transform.position - transform.position).normalized;
             desiredAngle = Mathf.Atan2(directionToTarget.x, directionToTarget.z) * Mathf.Rad2Deg;
             float angleDiff = Mathf.Abs(Mathf.DeltaAngle(transform.eulerAngles.y, desiredAngle));
+            depthToTarget = target.transform.position.y;
             if (angleDiff > 120f)
             {
                 target = null;
@@ -110,16 +128,21 @@ public class TorpedoScript : FloatingObject
         {
             offset = -FloatingOffset;
         }
+        if (depthToTarget != 0f)
+        {
+            offset = 0f;
+        }
         Vector3 newPosition = rBody.position;
         float targetY = Mathf.Lerp(
             rBody.position.y,
-            offset,
+            offset + depthToTarget,
             0.2f);
 
-        newPosition.y = Mathf.Lerp(
-            newPosition.y,
-            targetY,
-            Time.fixedDeltaTime * 2f);
+        if (holdDepthForSeconds == 0f)
+            newPosition.y = Mathf.Lerp(
+                newPosition.y,
+                targetY,
+                Time.fixedDeltaTime * 2f);
 
         newPosition += rBody.rotation * Vector3.forward 
                     * currentSpeed 
@@ -135,12 +158,15 @@ public class TorpedoScript : FloatingObject
 
         if (damageHandler != null)
         {
-            damageHandler.Hit(transform.position, 15f, 1f);
+            damageHandler.Hit(transform.position, 15f, 1f, new Vector2(transform.forward.x, transform.forward.z));
         }
 
         GameObject explosion = Instantiate(explosionPrefab, transform.position, transform.rotation);
         explosion.SetActive(true);
-        TorpedoManager.Instance.RemoveTorpedo(gameObject);
+        if (torpedoManager != null)
+        {
+            torpedoManager.RemoveTorpedo(gameObject);
+        }
         Destroy(gameObject);
     }
 }

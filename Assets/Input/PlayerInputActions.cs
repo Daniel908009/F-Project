@@ -136,6 +136,33 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PauseGame"",
+                    ""type"": ""Button"",
+                    ""id"": ""3d5268f5-aba3-4500-a395-3b9d9ee685c4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""c2770bae-8935-4168-80c4-575aae1d1775"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MinusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""16401e14-1e7d-48af-a053-3e9ad5a245bf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -303,6 +330,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""Autoclick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7f4dfd4f-429a-4013-b3bb-f681dc6ee4db"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PauseGame"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1a91221a-5044-4bfb-a65a-1d324cf26f17"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ebe772a5-3f2a-4490-a355-45b18f30084c"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MinusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -345,6 +405,33 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""PauseGame"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa84d892-e446-4137-8d7a-99ff5c82e74b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""d8daf69b-791c-4605-bcd0-8939ebbb377b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MinusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""f47f1d55-d03c-4b30-8178-21a3d1de2a49"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -413,6 +500,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""PeriscopeZoom"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""20c035f6-8a44-45c5-8971-7cb00c734319"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PauseGame"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""06402673-eba1-4cb9-b3b9-d518bbbac73d"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1dde1c8a-4f48-4654-aefa-84ff7c225be4"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MinusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -460,6 +580,33 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""Autoclick"",
                     ""type"": ""Button"",
                     ""id"": ""d71f8687-b695-41f4-872c-a8a1f23aecbf"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PauseGame"",
+                    ""type"": ""Button"",
+                    ""id"": ""959d4f61-a4b0-45e3-810a-05d3626699b3"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""f27f79df-ca3e-4edb-ad7f-2b689c736c4f"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MinusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""e0b5cecf-54ee-4b3f-9776-02fa1edded46"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -530,6 +677,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Autoclick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2434d87b-fbfb-4b30-8468-2255d60bbb56"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PauseGame"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1768f58f-ac17-4456-9ee8-528a56541e57"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e253636e-957d-4f75-8e40-fb7c514bab43"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MinusTimeChange"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -633,6 +813,33 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""name"": ""DepthUP"",
                     ""type"": ""Button"",
                     ""id"": ""b9eedf03-4783-4ee4-8d9d-7e9026ecdb2c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PauseGame"",
+                    ""type"": ""Button"",
+                    ""id"": ""aa10682b-20c4-44eb-b16a-9ac600d9a642"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""PlusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""2a97e3ad-9393-495d-9cd8-7d50cc569b9a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MinusTimeChange"",
+                    ""type"": ""Button"",
+                    ""id"": ""235e1746-ec45-4154-bf7a-71401f47a104"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -760,6 +967,39 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""action"": ""DepthUP"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""56ada679-9e52-4073-88c5-c7926222710c"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PauseGame"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3508f082-9fef-4daf-9a4f-93431287ce6a"",
+                    ""path"": ""<Keyboard>/p"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""PlusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6c3ab431-4af7-4f17-8017-d83de7809200"",
+                    ""path"": ""<Keyboard>/o"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MinusTimeChange"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -773,12 +1013,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Zoom = m_Player.FindAction("Zoom", throwIfNotFound: true);
         m_Player_Autoclick = m_Player.FindAction("Autoclick", throwIfNotFound: true);
+        m_Player_PauseGame = m_Player.FindAction("PauseGame", throwIfNotFound: true);
+        m_Player_PlusTimeChange = m_Player.FindAction("PlusTimeChange", throwIfNotFound: true);
+        m_Player_MinusTimeChange = m_Player.FindAction("MinusTimeChange", throwIfNotFound: true);
         // Periscope
         m_Periscope = asset.FindActionMap("Periscope", throwIfNotFound: true);
         m_Periscope_Look = m_Periscope.FindAction("Look", throwIfNotFound: true);
         m_Periscope_VerticalChange = m_Periscope.FindAction("VerticalChange", throwIfNotFound: true);
         m_Periscope_Exit = m_Periscope.FindAction("Exit", throwIfNotFound: true);
         m_Periscope_PeriscopeZoom = m_Periscope.FindAction("PeriscopeZoom", throwIfNotFound: true);
+        m_Periscope_PauseGame = m_Periscope.FindAction("PauseGame", throwIfNotFound: true);
+        m_Periscope_PlusTimeChange = m_Periscope.FindAction("PlusTimeChange", throwIfNotFound: true);
+        m_Periscope_MinusTimeChange = m_Periscope.FindAction("MinusTimeChange", throwIfNotFound: true);
         // Chair
         m_Chair = asset.FindActionMap("Chair", throwIfNotFound: true);
         m_Chair_Look = m_Chair.FindAction("Look", throwIfNotFound: true);
@@ -786,6 +1032,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Chair_Zoom = m_Chair.FindAction("Zoom", throwIfNotFound: true);
         m_Chair_Interact = m_Chair.FindAction("Interact", throwIfNotFound: true);
         m_Chair_Autoclick = m_Chair.FindAction("Autoclick", throwIfNotFound: true);
+        m_Chair_PauseGame = m_Chair.FindAction("PauseGame", throwIfNotFound: true);
+        m_Chair_PlusTimeChange = m_Chair.FindAction("PlusTimeChange", throwIfNotFound: true);
+        m_Chair_MinusTimeChange = m_Chair.FindAction("MinusTimeChange", throwIfNotFound: true);
         // Camera
         m_Camera = asset.FindActionMap("Camera", throwIfNotFound: true);
         m_Camera_Look = m_Camera.FindAction("Look", throwIfNotFound: true);
@@ -799,6 +1048,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Camera_TurnRight = m_Camera.FindAction("TurnRight", throwIfNotFound: true);
         m_Camera_DepthDOWN = m_Camera.FindAction("DepthDOWN", throwIfNotFound: true);
         m_Camera_DepthUP = m_Camera.FindAction("DepthUP", throwIfNotFound: true);
+        m_Camera_PauseGame = m_Camera.FindAction("PauseGame", throwIfNotFound: true);
+        m_Camera_PlusTimeChange = m_Camera.FindAction("PlusTimeChange", throwIfNotFound: true);
+        m_Camera_MinusTimeChange = m_Camera.FindAction("MinusTimeChange", throwIfNotFound: true);
     }
 
     ~@PlayerControls()
@@ -887,6 +1139,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Zoom;
     private readonly InputAction m_Player_Autoclick;
+    private readonly InputAction m_Player_PauseGame;
+    private readonly InputAction m_Player_PlusTimeChange;
+    private readonly InputAction m_Player_MinusTimeChange;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -918,6 +1173,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Autoclick".
         /// </summary>
         public InputAction @Autoclick => m_Wrapper.m_Player_Autoclick;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PauseGame".
+        /// </summary>
+        public InputAction @PauseGame => m_Wrapper.m_Player_PauseGame;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/PlusTimeChange".
+        /// </summary>
+        public InputAction @PlusTimeChange => m_Wrapper.m_Player_PlusTimeChange;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/MinusTimeChange".
+        /// </summary>
+        public InputAction @MinusTimeChange => m_Wrapper.m_Player_MinusTimeChange;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -959,6 +1226,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Autoclick.started += instance.OnAutoclick;
             @Autoclick.performed += instance.OnAutoclick;
             @Autoclick.canceled += instance.OnAutoclick;
+            @PauseGame.started += instance.OnPauseGame;
+            @PauseGame.performed += instance.OnPauseGame;
+            @PauseGame.canceled += instance.OnPauseGame;
+            @PlusTimeChange.started += instance.OnPlusTimeChange;
+            @PlusTimeChange.performed += instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled += instance.OnPlusTimeChange;
+            @MinusTimeChange.started += instance.OnMinusTimeChange;
+            @MinusTimeChange.performed += instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled += instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -985,6 +1261,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Autoclick.started -= instance.OnAutoclick;
             @Autoclick.performed -= instance.OnAutoclick;
             @Autoclick.canceled -= instance.OnAutoclick;
+            @PauseGame.started -= instance.OnPauseGame;
+            @PauseGame.performed -= instance.OnPauseGame;
+            @PauseGame.canceled -= instance.OnPauseGame;
+            @PlusTimeChange.started -= instance.OnPlusTimeChange;
+            @PlusTimeChange.performed -= instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled -= instance.OnPlusTimeChange;
+            @MinusTimeChange.started -= instance.OnMinusTimeChange;
+            @MinusTimeChange.performed -= instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled -= instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1026,6 +1311,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Periscope_VerticalChange;
     private readonly InputAction m_Periscope_Exit;
     private readonly InputAction m_Periscope_PeriscopeZoom;
+    private readonly InputAction m_Periscope_PauseGame;
+    private readonly InputAction m_Periscope_PlusTimeChange;
+    private readonly InputAction m_Periscope_MinusTimeChange;
     /// <summary>
     /// Provides access to input actions defined in input action map "Periscope".
     /// </summary>
@@ -1053,6 +1341,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Periscope/PeriscopeZoom".
         /// </summary>
         public InputAction @PeriscopeZoom => m_Wrapper.m_Periscope_PeriscopeZoom;
+        /// <summary>
+        /// Provides access to the underlying input action "Periscope/PauseGame".
+        /// </summary>
+        public InputAction @PauseGame => m_Wrapper.m_Periscope_PauseGame;
+        /// <summary>
+        /// Provides access to the underlying input action "Periscope/PlusTimeChange".
+        /// </summary>
+        public InputAction @PlusTimeChange => m_Wrapper.m_Periscope_PlusTimeChange;
+        /// <summary>
+        /// Provides access to the underlying input action "Periscope/MinusTimeChange".
+        /// </summary>
+        public InputAction @MinusTimeChange => m_Wrapper.m_Periscope_MinusTimeChange;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1091,6 +1391,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @PeriscopeZoom.started += instance.OnPeriscopeZoom;
             @PeriscopeZoom.performed += instance.OnPeriscopeZoom;
             @PeriscopeZoom.canceled += instance.OnPeriscopeZoom;
+            @PauseGame.started += instance.OnPauseGame;
+            @PauseGame.performed += instance.OnPauseGame;
+            @PauseGame.canceled += instance.OnPauseGame;
+            @PlusTimeChange.started += instance.OnPlusTimeChange;
+            @PlusTimeChange.performed += instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled += instance.OnPlusTimeChange;
+            @MinusTimeChange.started += instance.OnMinusTimeChange;
+            @MinusTimeChange.performed += instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled += instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1114,6 +1423,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @PeriscopeZoom.started -= instance.OnPeriscopeZoom;
             @PeriscopeZoom.performed -= instance.OnPeriscopeZoom;
             @PeriscopeZoom.canceled -= instance.OnPeriscopeZoom;
+            @PauseGame.started -= instance.OnPauseGame;
+            @PauseGame.performed -= instance.OnPauseGame;
+            @PauseGame.canceled -= instance.OnPauseGame;
+            @PlusTimeChange.started -= instance.OnPlusTimeChange;
+            @PlusTimeChange.performed -= instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled -= instance.OnPlusTimeChange;
+            @MinusTimeChange.started -= instance.OnMinusTimeChange;
+            @MinusTimeChange.performed -= instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled -= instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1156,6 +1474,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Chair_Zoom;
     private readonly InputAction m_Chair_Interact;
     private readonly InputAction m_Chair_Autoclick;
+    private readonly InputAction m_Chair_PauseGame;
+    private readonly InputAction m_Chair_PlusTimeChange;
+    private readonly InputAction m_Chair_MinusTimeChange;
     /// <summary>
     /// Provides access to input actions defined in input action map "Chair".
     /// </summary>
@@ -1187,6 +1508,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Chair/Autoclick".
         /// </summary>
         public InputAction @Autoclick => m_Wrapper.m_Chair_Autoclick;
+        /// <summary>
+        /// Provides access to the underlying input action "Chair/PauseGame".
+        /// </summary>
+        public InputAction @PauseGame => m_Wrapper.m_Chair_PauseGame;
+        /// <summary>
+        /// Provides access to the underlying input action "Chair/PlusTimeChange".
+        /// </summary>
+        public InputAction @PlusTimeChange => m_Wrapper.m_Chair_PlusTimeChange;
+        /// <summary>
+        /// Provides access to the underlying input action "Chair/MinusTimeChange".
+        /// </summary>
+        public InputAction @MinusTimeChange => m_Wrapper.m_Chair_MinusTimeChange;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1228,6 +1561,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Autoclick.started += instance.OnAutoclick;
             @Autoclick.performed += instance.OnAutoclick;
             @Autoclick.canceled += instance.OnAutoclick;
+            @PauseGame.started += instance.OnPauseGame;
+            @PauseGame.performed += instance.OnPauseGame;
+            @PauseGame.canceled += instance.OnPauseGame;
+            @PlusTimeChange.started += instance.OnPlusTimeChange;
+            @PlusTimeChange.performed += instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled += instance.OnPlusTimeChange;
+            @MinusTimeChange.started += instance.OnMinusTimeChange;
+            @MinusTimeChange.performed += instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled += instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1254,6 +1596,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @Autoclick.started -= instance.OnAutoclick;
             @Autoclick.performed -= instance.OnAutoclick;
             @Autoclick.canceled -= instance.OnAutoclick;
+            @PauseGame.started -= instance.OnPauseGame;
+            @PauseGame.performed -= instance.OnPauseGame;
+            @PauseGame.canceled -= instance.OnPauseGame;
+            @PlusTimeChange.started -= instance.OnPlusTimeChange;
+            @PlusTimeChange.performed -= instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled -= instance.OnPlusTimeChange;
+            @MinusTimeChange.started -= instance.OnMinusTimeChange;
+            @MinusTimeChange.performed -= instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled -= instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1302,6 +1653,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Camera_TurnRight;
     private readonly InputAction m_Camera_DepthDOWN;
     private readonly InputAction m_Camera_DepthUP;
+    private readonly InputAction m_Camera_PauseGame;
+    private readonly InputAction m_Camera_PlusTimeChange;
+    private readonly InputAction m_Camera_MinusTimeChange;
     /// <summary>
     /// Provides access to input actions defined in input action map "Camera".
     /// </summary>
@@ -1357,6 +1711,18 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Camera/DepthUP".
         /// </summary>
         public InputAction @DepthUP => m_Wrapper.m_Camera_DepthUP;
+        /// <summary>
+        /// Provides access to the underlying input action "Camera/PauseGame".
+        /// </summary>
+        public InputAction @PauseGame => m_Wrapper.m_Camera_PauseGame;
+        /// <summary>
+        /// Provides access to the underlying input action "Camera/PlusTimeChange".
+        /// </summary>
+        public InputAction @PlusTimeChange => m_Wrapper.m_Camera_PlusTimeChange;
+        /// <summary>
+        /// Provides access to the underlying input action "Camera/MinusTimeChange".
+        /// </summary>
+        public InputAction @MinusTimeChange => m_Wrapper.m_Camera_MinusTimeChange;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1416,6 +1782,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @DepthUP.started += instance.OnDepthUP;
             @DepthUP.performed += instance.OnDepthUP;
             @DepthUP.canceled += instance.OnDepthUP;
+            @PauseGame.started += instance.OnPauseGame;
+            @PauseGame.performed += instance.OnPauseGame;
+            @PauseGame.canceled += instance.OnPauseGame;
+            @PlusTimeChange.started += instance.OnPlusTimeChange;
+            @PlusTimeChange.performed += instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled += instance.OnPlusTimeChange;
+            @MinusTimeChange.started += instance.OnMinusTimeChange;
+            @MinusTimeChange.performed += instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled += instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1460,6 +1835,15 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @DepthUP.started -= instance.OnDepthUP;
             @DepthUP.performed -= instance.OnDepthUP;
             @DepthUP.canceled -= instance.OnDepthUP;
+            @PauseGame.started -= instance.OnPauseGame;
+            @PauseGame.performed -= instance.OnPauseGame;
+            @PauseGame.canceled -= instance.OnPauseGame;
+            @PlusTimeChange.started -= instance.OnPlusTimeChange;
+            @PlusTimeChange.performed -= instance.OnPlusTimeChange;
+            @PlusTimeChange.canceled -= instance.OnPlusTimeChange;
+            @MinusTimeChange.started -= instance.OnMinusTimeChange;
+            @MinusTimeChange.performed -= instance.OnMinusTimeChange;
+            @MinusTimeChange.canceled -= instance.OnMinusTimeChange;
         }
 
         /// <summary>
@@ -1535,6 +1919,27 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAutoclick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PauseGame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPauseGame(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlusTimeChange(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MinusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMinusTimeChange(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Periscope" which allows adding and removing callbacks.
@@ -1571,6 +1976,27 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPeriscopeZoom(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PauseGame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPauseGame(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlusTimeChange(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MinusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMinusTimeChange(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Chair" which allows adding and removing callbacks.
@@ -1614,6 +2040,27 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnAutoclick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PauseGame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPauseGame(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlusTimeChange(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MinusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMinusTimeChange(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Camera" which allows adding and removing callbacks.
@@ -1699,5 +2146,26 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnDepthUP(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PauseGame" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPauseGame(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "PlusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnPlusTimeChange(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MinusTimeChange" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMinusTimeChange(InputAction.CallbackContext context);
     }
 }

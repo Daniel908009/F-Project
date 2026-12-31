@@ -58,7 +58,7 @@ Material:
     - _Strength: 3
     - _TimeSpeed: 0.002
     - _WarpScale: 1
-    - _WarpSpeed: 0.1
+    - _WarpSpeed: 0.001
     - _WarpStrength: 0.3
     - _WindMultip: 1.5
     m_Colors:

@@ -17,7 +17,7 @@ public class PlayerPeriscope : MonoBehaviour
     private void Update()
     {
         moved = playerPeriscope.MovePeriscope(verticalInput);
-        if(playerInput.currentActionMap.name == "Periscope")
+        if(playerInput.currentActionMap.name == "Periscope" && periscopeTransform != null && playerPeriscope != null)
         {
             playerPeriscope.UpdatePeriscopeRotation();
             if (moved)

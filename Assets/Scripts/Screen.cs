@@ -9,6 +9,7 @@ public class ScreenController : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Slider ProgressBar;
 
     [SerializeField] private PowerCircuit powerCircuit;
+    [SerializeField] private bool ignoreBootTime = false;
 
     private bool bootScreenPlayed = false;
 
@@ -19,6 +20,10 @@ public class ScreenController : MonoBehaviour
     private void Start()
     {
         bootTime = Random.Range(6, 12);
+        if (ignoreBootTime)
+        {
+            bootTime = 0;
+        }
     }
     private void Update()
     {
@@ -34,7 +39,8 @@ public class ScreenController : MonoBehaviour
             onScreen.SetActive(false);
             startScreen.SetActive(true);
             bootTimer += Time.deltaTime;
-            ProgressBar.value = bootTimer / bootTime;
+            if (ProgressBar != null)
+                ProgressBar.value = bootTimer / bootTime;
             if (bootTimer >= bootTime)
             {
                 bootScreenPlayed = true;

@@ -1,12 +1,12 @@
 public enum PowerCircuit
 {
     MainPower,
-    CommandRoom,
-    TorpedoSystem,
-    EngineRoom,
-    RocketRoom,
-    DroneRoom,
+    Torpedoes,
+    Engines,
+    Rockets,
+    Drones,
     Repairs,
     Pumps,
     Sonar,
+    Comms // not implemented
 }

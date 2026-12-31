@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class Spotter : MonoBehaviour
 {
@@ -9,8 +10,9 @@ public class Spotter : MonoBehaviour
     [SerializeField] private float spotDistance = 500f;
 
     [SerializeField] private List<GameObject> spotedObjects = new List<GameObject>();
-    [SerializeField] private List<GameObject> passiveSpotedObjects = new List<GameObject>();
     [SerializeField] private bool isSonarActive = true;
+    [SerializeField] private bool isDroneSpotter = false;
+    [SerializeField] private bool worksOnlyAboveWater = false;
     public void Initialize(SpotingManager manager, string faction, GameObject submarine)
     {
         spottingManager = manager;
@@ -31,6 +33,13 @@ public class Spotter : MonoBehaviour
     }
     private void Update()
     {
+        for (int i = spotedObjects.Count - 1; i >= 0; i--)
+        {
+            if (spotedObjects[i] == null)
+            {
+                spotedObjects.RemoveAt(i);
+            }
+        }
         if (spotFaction == "Enemy")
         {
             FloatingObject[] enemies = EnemyManager.Instance.GetEnemyShipsFloatingObjects();
@@ -43,26 +52,15 @@ public class Spotter : MonoBehaviour
                 {
                     Debug.DrawLine(transform.position, hit.point, Color.red);
                     //Debug.Log("Raycast hit: " + hit.transform.root.gameObject.name + " | Enemy: " + enemy.gameObject.name);
-                    if (hit.transform.root.gameObject == enemy.gameObject && !spotedObjects.Contains(enemy.gameObject) && isSonarActive)
+                    if (hit.transform.root.gameObject == enemy.gameObject && !spotedObjects.Contains(enemy.gameObject) && isSonarActive && (!worksOnlyAboveWater || enemy.CurrentDepth < 10f))
                     {
                         spottingManager.AddSpotedObject(enemy.gameObject);
                         spotedObjects.Add(enemy.gameObject);
-                        if (!passiveSpotedObjects.Contains(enemy.gameObject))
-                        {
-                            passiveSpotedObjects.Add(enemy.gameObject);
-                            spottingManager.AddSoundObject(enemy.gameObject, 0f, 0f);
-                        }
-                    }else if (hit.transform.root.gameObject == enemy.gameObject && !passiveSpotedObjects.Contains(enemy.gameObject) && !isSonarActive)
-                    {
-                        passiveSpotedObjects.Add(enemy.gameObject);
-                        spottingManager.AddSoundObject(enemy.gameObject, 0f, 0f);
                     }
-                    else if (spotedObjects.Contains(enemy.gameObject) && hit.transform.root.gameObject != enemy.gameObject)
+                    else if (spotedObjects.Contains(enemy.gameObject) && (hit.transform.root.gameObject != enemy.gameObject || (worksOnlyAboveWater && enemy.CurrentDepth >= 10f)))
                     {
                         spottingManager.RemoveSpotedObject(enemy.gameObject);
                         spotedObjects.Remove(enemy.gameObject);
-                        passiveSpotedObjects.Remove(enemy.gameObject);
-                        spottingManager.RemoveSoundObject(enemy.gameObject);
                     }
                 } else
                 {
@@ -76,19 +74,27 @@ public class Spotter : MonoBehaviour
             }
         } else
         {
-            Vector3 direction = (Submarine.transform.position - transform.position).normalized;
+            //Debug.Log("Spotting submarine");
+            Vector3 direction;
+            if (Submarine != null)
+            {
+                direction = (Submarine.transform.position - transform.position).normalized;
+            } else
+            {
+                return;
+            }
             Ray ray = new Ray(transform.position, direction);
             //Debug.DrawLine(transform.position, Submarine.transform.position, Color.green);
             if (Physics.Raycast(ray, out RaycastHit hit, spotDistance, layerMask: ~LayerMask.GetMask("Enemy")))
             {
                 //Debug.DrawLine(transform.position, hit.point, Color.red);
                 //Debug.Log("Raycast hit: " + hit.transform.root.gameObject.name + " | Submarine: " + Submarine.name);
-                if (hit.transform.root.gameObject == Submarine && !spotedObjects.Contains(Submarine))
+                if (hit.transform.root.gameObject == Submarine && isSonarActive && !spotedObjects.Contains(Submarine) && (!worksOnlyAboveWater || SubmarineWaves.Instance.GetCurrentDepth() < 10f) && (SubmarineWaves.Instance.GetCurrentDepth() > 10f || Vector3.Distance(Submarine.transform.position, transform.position) < 250f || !isDroneSpotter))
                 {
                     spottingManager.AddSpotedObject(Submarine);
                     spotedObjects.Add(Submarine);
                 }
-                else if (spotedObjects.Contains(Submarine) && hit.transform.root.gameObject != Submarine)
+                else if (spotedObjects.Contains(Submarine) && (hit.transform.root.gameObject != Submarine || (worksOnlyAboveWater && SubmarineWaves.Instance.GetCurrentDepth() >= 10f)))
                 {
                     spottingManager.RemoveSpotedObject(Submarine);
                     spotedObjects.Remove(Submarine);

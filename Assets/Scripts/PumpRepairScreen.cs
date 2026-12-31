@@ -199,7 +199,7 @@ public class PumpRepairScreen : MonoBehaviour
             if (floatingObject != null)
             {
                 float health = floatingObject.HullHealth;
-                float damagePercentage = 1f - Mathf.Clamp01(health / 100f);
+                float damagePercentage = 1f - Mathf.Clamp01(health / floatingObject.MaxHullHealth);
 
                 RectTransform fillRt = hullHealthBar.hullHealthFill.GetComponent<RectTransform>();
                 RectTransform barRt = hullHealthBar.hullHealthBar.GetComponent<RectTransform>();

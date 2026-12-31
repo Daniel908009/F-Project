@@ -9,12 +9,14 @@ public class SpeedScreen : MonoBehaviour
     [SerializeField] private TMP_Text TurningText;
     [SerializeField] private float speedChangeRate = 1f;
     [SerializeField] private float turningChangeRate = 0.1f;
+    [SerializeField] private Autopilot autopilot;
     private void Update()
     {
         UpdateTexts();
     }
     public void Change(string change)
     {
+        autopilot.ChangeAutopilotStatus(false);
         if (change == "increaseSpeed")
         {
             SubmarineWaves.Instance.ChangeDesiredSpeed(speedChangeRate);
@@ -31,6 +33,12 @@ public class SpeedScreen : MonoBehaviour
         else if (change == "turnRight")
         {
             SubmarineWaves.Instance.ChangeTurning(turningChangeRate);
+        } else if (change == "stopSpeed")
+        {
+            SubmarineWaves.Instance.SetDesiredSpeed(0f);
+        } else if (change == "stopTurning")
+        {
+            SubmarineWaves.Instance.SetDesiredTurning(0f);
         }
     }
     private void UpdateTexts()

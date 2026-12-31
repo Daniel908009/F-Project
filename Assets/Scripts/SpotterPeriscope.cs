@@ -6,21 +6,31 @@ public class SpotterPeriscope : MonoBehaviour
     [SerializeField] private SpotingManager spottingManager;
     [SerializeField] private float spotDistance = 500f;
     [SerializeField] private float maxSpotAngle = 45f;
+    [SerializeField] private PeriscopeController periscopeController;
 
     [SerializeField] private List<GameObject> spotedObjects = new List<GameObject>();
     private void Update()
     {
-        // drawing max spot angle for debugging
-        Debug.DrawRay(transform.position, Quaternion.Euler(0, maxSpotAngle, 0) * transform.forward * spotDistance, Color.blue);
-        Debug.DrawRay(transform.position, Quaternion.Euler(0, -maxSpotAngle, 0) * transform.forward * spotDistance, Color.blue);
+        float currentZrotation = periscopeController.GetCurrentZRotation();
+        Debug.DrawRay(transform.position, Quaternion.Euler(0, maxSpotAngle + currentZrotation, 0) * transform.forward * spotDistance, Color.blue);
+        Debug.DrawRay(transform.position, Quaternion.Euler(0, -maxSpotAngle + currentZrotation, 0) * transform.forward * spotDistance, Color.blue);
+        Vector3 spottingDirection = Quaternion.Euler(0, currentZrotation, 0) * transform.forward;
         Vector3 waterLevel = WaveScript.Instance.CalculateSpecificPosition(transform.position);
+        for (int i = spotedObjects.Count - 1; i >= 0; i--)
+        {
+            if (spotedObjects[i] == null)
+            {
+                spotedObjects.RemoveAt(i);
+            }
+        }
         if (waterLevel.y < transform.position.y)
         {
             FloatingObject[] enemies = EnemyManager.Instance.GetEnemyShipsFloatingObjects();
+            //Debug.Log("SpotterPeriscope: Found " + enemies.Length + " enemies");
             foreach (FloatingObject enemy in enemies)
             {
                 Vector3 direction = (enemy.transform.position - transform.position).normalized;
-                float angle = Vector3.Angle(transform.forward, direction);
+                float angle = Vector3.Angle(spottingDirection, direction);
                 if (angle > maxSpotAngle){
                     RemoveSpotedObjectIfNotVisible(enemy.gameObject);
                     continue;

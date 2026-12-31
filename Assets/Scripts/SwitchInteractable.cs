@@ -14,6 +14,8 @@ public class SwitchInteractable : Interactable
     [SerializeField] private PowerCircuit powerCircuit;
 
     [SerializeField] private bool isOn = false;
+
+    [SerializeField] private AudioSource switchSound;
     void Start()
     {
         switchTransform.localEulerAngles = new Vector3(
@@ -51,6 +53,8 @@ public class SwitchInteractable : Interactable
             switchRenderer.material = offMaterial;
             PowerManager.Instance.SetPower(powerCircuit, false);
         }
+
+        switchSound.Play();
     }
     public override string GetInteractionPrompt()
     {
@@ -85,5 +89,6 @@ public class SwitchInteractable : Interactable
             switchRenderer.material = offMaterial;
             PowerManager.Instance.SetPower(powerCircuit, false);
         }
+        switchSound.Play();
     }
 }

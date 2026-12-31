@@ -50,6 +50,33 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "PauseGame",
+                    "type": "Button",
+                    "id": "3d5268f5-aba3-4500-a395-3b9d9ee685c4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlusTimeChange",
+                    "type": "Button",
+                    "id": "c2770bae-8935-4168-80c4-575aae1d1775",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MinusTimeChange",
+                    "type": "Button",
+                    "id": "16401e14-1e7d-48af-a053-3e9ad5a245bf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -217,6 +244,39 @@
                     "action": "Autoclick",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7f4dfd4f-429a-4013-b3bb-f681dc6ee4db",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseGame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1a91221a-5044-4bfb-a65a-1d324cf26f17",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ebe772a5-3f2a-4490-a355-45b18f30084c",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MinusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -259,6 +319,33 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": true
+                },
+                {
+                    "name": "PauseGame",
+                    "type": "Button",
+                    "id": "aa84d892-e446-4137-8d7a-99ff5c82e74b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlusTimeChange",
+                    "type": "Button",
+                    "id": "d8daf69b-791c-4605-bcd0-8939ebbb377b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MinusTimeChange",
+                    "type": "Button",
+                    "id": "f47f1d55-d03c-4b30-8178-21a3d1de2a49",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -327,6 +414,39 @@
                     "action": "PeriscopeZoom",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "20c035f6-8a44-45c5-8971-7cb00c734319",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseGame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "06402673-eba1-4cb9-b3b9-d518bbbac73d",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1dde1c8a-4f48-4654-aefa-84ff7c225be4",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MinusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -374,6 +494,33 @@
                     "name": "Autoclick",
                     "type": "Button",
                     "id": "d71f8687-b695-41f4-872c-a8a1f23aecbf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PauseGame",
+                    "type": "Button",
+                    "id": "959d4f61-a4b0-45e3-810a-05d3626699b3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlusTimeChange",
+                    "type": "Button",
+                    "id": "f27f79df-ca3e-4edb-ad7f-2b689c736c4f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MinusTimeChange",
+                    "type": "Button",
+                    "id": "e0b5cecf-54ee-4b3f-9776-02fa1edded46",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -444,6 +591,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "Autoclick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2434d87b-fbfb-4b30-8468-2255d60bbb56",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseGame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1768f58f-ac17-4456-9ee8-528a56541e57",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e253636e-957d-4f75-8e40-fb7c514bab43",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MinusTimeChange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -547,6 +727,33 @@
                     "name": "DepthUP",
                     "type": "Button",
                     "id": "b9eedf03-4783-4ee4-8d9d-7e9026ecdb2c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PauseGame",
+                    "type": "Button",
+                    "id": "aa10682b-20c4-44eb-b16a-9ac600d9a642",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlusTimeChange",
+                    "type": "Button",
+                    "id": "2a97e3ad-9393-495d-9cd8-7d50cc569b9a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "MinusTimeChange",
+                    "type": "Button",
+                    "id": "235e1746-ec45-4154-bf7a-71401f47a104",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -672,6 +879,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "DepthUP",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "56ada679-9e52-4073-88c5-c7926222710c",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PauseGame",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3508f082-9fef-4daf-9a4f-93431287ce6a",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlusTimeChange",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6c3ab431-4af7-4f17-8017-d83de7809200",
+                    "path": "<Keyboard>/o",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "MinusTimeChange",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

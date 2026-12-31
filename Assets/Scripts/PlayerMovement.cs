@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 0.1f;
     [Header("References")]
     [SerializeField] private Transform cameraTransform;
-
+    [SerializeField] private AudioListenerScript audioListener;
     private Vector2 moveInput;
     private Vector2 lookInput;
 
@@ -126,6 +126,7 @@ public class PlayerMovement : MonoBehaviour
         characterController.enabled = false;
         transform.position += subMovement;
         characterController.enabled = wasEnabled;
+        audioListener.transform.position += subMovement;
         //Debug.Log($"Sub Movement from player script: {subMovement}");
     }
     public void ApplySubRotation(Quaternion rotationDelta, Vector3 subPosition)
@@ -144,6 +145,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Look()
     {
+        if (PlayerUIController.Instance.IsPaused)
+            return;
         //Debug.Log($"Look Input: {lookInput}");
         float mouseX = lookInput.x * mouseSensitivity;
         float mouseY = lookInput.y * mouseSensitivity;
