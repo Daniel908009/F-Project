@@ -55,7 +55,7 @@ Material:
     m_Colors:
     - _InteractionPosition: {r: 0.28663516, g: 1.1561797, b: 0, a: 0}
     - _InteractionWakePosNormal: {r: -448, g: 89.09997, b: 1011.494, a: 0}
-    - _InteractionWakePosition: {r: 0.28666666, g: 0.9852051, b: 0, a: 0}
+    - _InteractionWakePosition: {r: 0.28666666, g: 0.98524094, b: 0, a: 0}
     - _UVOffset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

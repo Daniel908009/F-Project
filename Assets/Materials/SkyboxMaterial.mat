@@ -53,7 +53,7 @@ Material:
     - _SunSoftness: 0.998
     m_Colors:
     - _SunColour: {r: 1, g: 1, b: 1, a: 1}
-    - _SunDirection: {r: -0.046280265, g: -0.9989285, b: 0, a: 0}
+    - _SunDirection: {r: -0.011939019, g: -0.9999289, b: -0.00000014901161, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1616741287063342425

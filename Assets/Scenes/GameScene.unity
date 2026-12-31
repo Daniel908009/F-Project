@@ -85660,7 +85660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloatingOrigin
   player: {fileID: 1012105633}
   threshold: 2050
-  initialOffset: {x: 100000, y: 0, z: -50000}
+  initialOffset: {x: 0, y: 0, z: 0}
 --- !u!4 &2113629960
 Transform:
   m_ObjectHideFlags: 0
